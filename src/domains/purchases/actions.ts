@@ -290,3 +290,21 @@ export async function recordStockMovementAction(_: Prev, form: FormData): Promis
   refresh(d.project_id);
   return ok(undefined, d.kind === "consumption" ? "Consumo registrado." : "Movimentação registrada.");
 }
+
+const minimumSchema = z.object({ project_id: uuid, material_id: uuid, min_quantity: z.string().trim().max(20) });
+
+/** Estoque mínimo do material (vazio = sem alerta). */
+export async function setMaterialMinimumAction(_: Prev, form: FormData): Promise<ActionResult> {
+  const { denied } = await guard();
+  if (denied) return denied;
+  const parsed = minimumSchema.safeParse(Object.fromEntries(form));
+  if (!parsed.success) return fail("Confira os campos.");
+  const raw = parsed.data.min_quantity;
+  const q = raw === "" ? null : parseQty(raw);
+  if (raw !== "" && q === null) return fail("Quantidade mínima inválida.", { min_quantity: ["Use um número, ex.: 10 ou 2,5."] });
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_material_minimum", { p_material: parsed.data.material_id, p_min: (q === null ? null : numericParam(q)) as unknown as number });
+  if (error) return fail(friendlyDbError(error));
+  refresh(parsed.data.project_id);
+  return ok(undefined, q === null ? "Alerta de estoque mínimo removido." : "Estoque mínimo salvo. Você será avisado quando o saldo ficar abaixo dele.");
+}

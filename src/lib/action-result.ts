@@ -18,6 +18,8 @@ export function friendlyDbError(err: { message?: string; code?: string } | null 
     plan_limit_active_projects: "Seu plano atual não permite mais obras ativas. Conclua/arquive uma obra ou faça upgrade do plano.",
     plan_limit_members: "Seu plano atual atingiu o limite de pessoas no workspace.",
     forbidden: "Você não tem permissão para esta ação.",
+    reminder_in_past: "Escolha uma data e hora no futuro.",
+    too_many_reminders: "Você já tem muitos lembretes ativos. Cancele alguns antes de criar outros.",
     forbidden_budget_change: "Somente proprietário, administrador ou sócio podem alterar valores planejados.",
     payment_exceeds_entry: "O pagamento é maior do que o valor em aberto.",
     entry_not_payable: "Este lançamento está cancelado ou estornado.",

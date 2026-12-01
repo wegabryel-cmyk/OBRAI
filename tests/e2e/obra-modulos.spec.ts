@@ -1,26 +1,7 @@
-import { expect, test, type Page } from "@playwright/test";
-import { signUpAndConfirm, uniqueEmail } from "./helpers";
+import { expect, test } from "@playwright/test";
+import { onboardTo, signUpAndConfirm, uniqueEmail } from "./helpers";
 
 test.describe.configure({ mode: "serial" });
-
-async function onboardTo(page: Page, projectName: string) {
-  await expect(page).toHaveURL(/\/onboarding/);
-  await page.getByRole("button", { name: "Continuar" }).click();
-  await page.getByRole("radio", { name: /Construção residencial/ }).click();
-  await page.getByRole("button", { name: "Continuar" }).click();
-  await page.getByRole("radio", { name: /já está em andamento/ }).click();
-  await page.getByRole("button", { name: "Continuar" }).click();
-  await page.getByLabel("Nome da obra").fill(projectName);
-  await page.getByLabel(/Orçamento disponível/).fill("300.000,00");
-  await page.getByRole("button", { name: "Continuar" }).click();
-  await page.getByRole("radio", { name: /Ir para o painel/ }).click();
-  await page.getByRole("button", { name: "Concluir" }).click();
-  await expect(page).toHaveURL(/\/inicio/);
-  await page.goto("/obras");
-  await page.getByRole("link", { name: new RegExp(projectName) }).first().click();
-  await expect(page).toHaveURL(/\/obras\/[0-9a-f-]{36}$/);
-  return page.url().split("/obras/")[1]!;
-}
 
 test("compras → cotações → pedido → recebimento → estoque → financeiro; diárias; cronograma; diário", async ({ page }) => {
   test.setTimeout(180_000);

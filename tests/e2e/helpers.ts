@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 
 const MAILPIT = process.env.MAILPIT_URL ?? "http://127.0.0.1:54324";
 
@@ -32,4 +32,24 @@ export async function signUpAndConfirm(page: Page, name: string, email: string, 
   await page.getByText("Confirme seu e-mail").waitFor();
   const link = await confirmationLink(email);
   await page.goto(link);
+}
+
+/** Conclui o onboarding e abre a obra criada; devolve o id da obra. */
+export async function onboardTo(page: Page, projectName: string) {
+  await expect(page).toHaveURL(/\/onboarding/);
+  await page.getByRole("button", { name: "Continuar" }).click();
+  await page.getByRole("radio", { name: /Construção residencial/ }).click();
+  await page.getByRole("button", { name: "Continuar" }).click();
+  await page.getByRole("radio", { name: /já está em andamento/ }).click();
+  await page.getByRole("button", { name: "Continuar" }).click();
+  await page.getByLabel("Nome da obra").fill(projectName);
+  await page.getByLabel(/Orçamento disponível/).fill("300.000,00");
+  await page.getByRole("button", { name: "Continuar" }).click();
+  await page.getByRole("radio", { name: /Ir para o painel/ }).click();
+  await page.getByRole("button", { name: "Concluir" }).click();
+  await expect(page).toHaveURL(/\/inicio/);
+  await page.goto("/obras");
+  await page.getByRole("link", { name: new RegExp(projectName) }).first().click();
+  await expect(page).toHaveURL(/\/obras\/[0-9a-f-]{36}$/);
+  return page.url().split("/obras/")[1]!;
 }
