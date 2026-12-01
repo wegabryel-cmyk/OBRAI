@@ -1,0 +1,31 @@
+import "server-only";
+import { z } from "zod";
+
+/** Variáveis somente do servidor. Nunca importe este arquivo em componentes cliente. */
+const serverSchema = z.object({
+  APP_ENV: z.enum(["development", "staging", "production", "test"]).default("development"),
+  SUPABASE_SECRET_KEY: z.string().optional(),
+  AI_PROVIDER: z.enum(["openai", "anthropic", "disabled"]).default("disabled"),
+  OPENAI_API_KEY: z.string().optional(),
+  ANTHROPIC_API_KEY: z.string().optional(),
+  WHATSAPP_ACCESS_TOKEN: z.string().optional(),
+  WHATSAPP_PHONE_NUMBER_ID: z.string().optional(),
+  WHATSAPP_WEBHOOK_VERIFY_TOKEN: z.string().optional(),
+  META_APP_SECRET: z.string().optional(),
+  ASAAS_API_KEY: z.string().optional(),
+  ASAAS_WEBHOOK_TOKEN: z.string().optional(),
+  CRON_SECRET: z.string().optional(),
+  SENTRY_DSN: z.string().optional(),
+  LOG_LEVEL: z.enum(["debug", "info", "warn", "error"]).default("info"),
+});
+
+export const serverEnv = serverSchema.parse(process.env);
+
+/** Quais integrações externas possuem credenciais configuradas (não significa que foram testadas). */
+export function integrationStatus() {
+  return {
+    ai: serverEnv.AI_PROVIDER !== "disabled" && Boolean(serverEnv.OPENAI_API_KEY || serverEnv.ANTHROPIC_API_KEY),
+    whatsapp: Boolean(serverEnv.WHATSAPP_ACCESS_TOKEN && serverEnv.WHATSAPP_PHONE_NUMBER_ID && serverEnv.META_APP_SECRET),
+    billing: Boolean(serverEnv.ASAAS_API_KEY && serverEnv.ASAAS_WEBHOOK_TOKEN),
+  };
+}

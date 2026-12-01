@@ -1,26 +1,129 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =====================================================================
+   Obraí — design tokens
+   Paleta: verde #146B50 / verde escuro #103D32 / verde claro #E6F4ED
+           laranja #E9A23B / fundo #F7F8FA / texto #17211D / texto 2 #68736E
+   ===================================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f8fa;
+  --surface: #ffffff;
+  --surface-muted: #f1f3f2;
+  --foreground: #17211d;
+  --muted-foreground: #5f6a65; /* #68736E escurecido levemente para AA em textos pequenos */
+  --border: #e3e7e5;
+  --input: #d7ddda;
+  --ring: #146b50;
+
+  --primary: #146b50;
+  --primary-hover: #10593f;
+  --primary-foreground: #ffffff;
+  --primary-strong: #103d32;
+  --primary-soft: #e6f4ed;
+  --primary-soft-foreground: #0f4a37;
+
+  --accent: #e9a23b;
+  --accent-soft: #fdf3e2;
+  --accent-foreground: #6b4407;
+
+  --danger: #c2362b;
+  --danger-soft: #fdecea;
+  --success: #146b50;
+  --warning: #b7791f;
+
+  --radius: 0.875rem;
+  --shadow-card: 0 1px 2px rgb(16 61 50 / 0.04), 0 4px 16px -8px rgb(16 61 50 / 0.08);
+}
+
+.dark {
+  --background: #0d1311;
+  --surface: #141c19;
+  --surface-muted: #1a2420;
+  --foreground: #e8eeeb;
+  --muted-foreground: #9aa8a2;
+  --border: #25312c;
+  --input: #2e3b36;
+  --ring: #4fbf93;
+
+  --primary: #2f9b74;
+  --primary-hover: #38ad83;
+  --primary-foreground: #ffffff;
+  --primary-strong: #bfe8d6;
+  --primary-soft: #16302a;
+  --primary-soft-foreground: #9fdcc1;
+
+  --accent: #e9a23b;
+  --accent-soft: #33260f;
+  --accent-foreground: #f4c983;
+
+  --danger: #ef6b60;
+  --danger-soft: #3a1a17;
+  --success: #4fbf93;
+  --warning: #e9a23b;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-sm: calc(var(--radius) - 8px);
+  --shadow-card: var(--shadow-card);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
 }
