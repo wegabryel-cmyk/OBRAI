@@ -1,11 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { Providers } from "@/components/providers";
+import { publicEnv } from "@/lib/env";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(publicEnv.NEXT_PUBLIC_APP_URL),
+  openGraph: { type: "website", locale: "pt_BR", siteName: "Obraí" },
+  twitter: { card: "summary_large_image" },
   title: { default: "Obraí — Você constrói. A gente organiza.", template: "%s · Obraí" },
   description:
     "Gestão inteligente de obras para quem está à frente da própria construção: gastos, orçamento, compras, equipe e assistente no WhatsApp.",
