@@ -88,6 +88,12 @@ isOneToOne: false
       referencedRelation: "finance_accounts"
       referencedColumns: ["id","workspace_id"]
     },{
+      foreignKeyName: "entry_payments_account_id_workspace_id_fkey"
+      columns: ["account_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "v_account_balances"
+      referencedColumns: ["account_id","workspace_id"]
+    },{
       foreignKeyName: "entry_payments_entry_id_workspace_id_fkey"
       columns: ["entry_id","workspace_id"]
 isOneToOne: false
@@ -160,6 +166,12 @@ isOneToOne: false
       referencedRelation: "finance_accounts"
       referencedColumns: ["id","workspace_id"]
     },{
+      foreignKeyName: "financial_entries_account_id_workspace_id_fkey"
+      columns: ["account_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "v_account_balances"
+      referencedColumns: ["account_id","workspace_id"]
+    },{
       foreignKeyName: "financial_entries_category_id_workspace_id_fkey"
       columns: ["category_id","workspace_id"]
 isOneToOne: false
@@ -171,6 +183,18 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "finance_accounts"
       referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "financial_entries_from_account_id_workspace_id_fkey"
+      columns: ["from_account_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "v_account_balances"
+      referencedColumns: ["account_id","workspace_id"]
+    },{
+      foreignKeyName: "financial_entries_po_fk"
+      columns: ["purchase_order_id"]
+isOneToOne: false
+      referencedRelation: "purchase_orders"
+      referencedColumns: ["id"]
     },{
       foreignKeyName: "financial_entries_project_id_workspace_id_fkey"
       columns: ["project_id","workspace_id"]
@@ -209,6 +233,122 @@ isOneToOne: false
       referencedColumns: ["id","workspace_id"]
     },{
       foreignKeyName: "financial_entries_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"inventory_movements": {
+                  Row: {
+                    "created_at": string,"created_by": string,"id": string,"kind": Database["public"]['Enums']["inventory_kind"],"material_id": string,"notes": string | null,"project_id": string,"quantity": number,"receipt_item_id": string | null,"stage_id": string | null,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by": string,"id"?: string,"kind": Database["public"]['Enums']["inventory_kind"],"material_id": string,"notes"?: string | null,"project_id": string,"quantity": number,"receipt_item_id"?: string | null,"stage_id"?: string | null,"workspace_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string,"id"?: string,"kind"?: Database["public"]['Enums']["inventory_kind"],"material_id"?: string,"notes"?: string | null,"project_id"?: string,"quantity"?: number,"receipt_item_id"?: string | null,"stage_id"?: string | null,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "inventory_movements_material_id_workspace_id_fkey"
+      columns: ["material_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "materials"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "inventory_movements_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "projects"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "inventory_movements_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "v_project_finance"
+      referencedColumns: ["project_id","workspace_id"]
+    },{
+      foreignKeyName: "inventory_movements_receipt_item_id_workspace_id_fkey"
+      columns: ["receipt_item_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "material_receipt_items"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "inventory_movements_stage_id_project_id_fkey"
+      columns: ["stage_id","project_id"]
+isOneToOne: false
+      referencedRelation: "project_stages"
+      referencedColumns: ["id","project_id"]
+    },{
+      foreignKeyName: "inventory_movements_stage_id_project_id_fkey"
+      columns: ["stage_id","project_id"]
+isOneToOne: false
+      referencedRelation: "v_stage_finance"
+      referencedColumns: ["stage_id","project_id"]
+    }
+                  ]
+                },"material_receipt_items": {
+                  Row: {
+                    "id": string,"purchase_order_item_id": string,"quantity": number,"receipt_id": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"purchase_order_item_id": string,"quantity": number,"receipt_id": string,"workspace_id": string
+                  }
+                  Update: {
+                    "id"?: string,"purchase_order_item_id"?: string,"quantity"?: number,"receipt_id"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "material_receipt_items_purchase_order_item_id_workspace_id_fkey"
+      columns: ["purchase_order_item_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "purchase_order_items"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "material_receipt_items_receipt_id_workspace_id_fkey"
+      columns: ["receipt_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "material_receipts"
+      referencedColumns: ["id","workspace_id"]
+    }
+                  ]
+                },"material_receipts": {
+                  Row: {
+                    "created_at": string,"created_by": string,"divergence": string | null,"id": string,"notes": string | null,"purchase_order_id": string,"received_on": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by": string,"divergence"?: string | null,"id"?: string,"notes"?: string | null,"purchase_order_id": string,"received_on"?: string,"workspace_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string,"divergence"?: string | null,"id"?: string,"notes"?: string | null,"purchase_order_id"?: string,"received_on"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "material_receipts_purchase_order_id_workspace_id_fkey"
+      columns: ["purchase_order_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "purchase_orders"
+      referencedColumns: ["id","workspace_id"]
+    }
+                  ]
+                },"materials": {
+                  Row: {
+                    "created_at": string,"id": string,"name": string,"unit": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"name": string,"unit"?: string,"workspace_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"name"?: string,"unit"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "materials_workspace_id_fkey"
       columns: ["workspace_id"]
 isOneToOne: false
       referencedRelation: "workspaces"
@@ -327,6 +467,190 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"purchase_order_items": {
+                  Row: {
+                    "description": string,"id": string,"material_id": string,"purchase_order_id": string,"quantity": number,"shopping_item_id": string | null,"unit": string,"unit_price_cents": number,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "description": string,"id"?: string,"material_id": string,"purchase_order_id": string,"quantity": number,"shopping_item_id"?: string | null,"unit": string,"unit_price_cents": number,"workspace_id": string
+                  }
+                  Update: {
+                    "description"?: string,"id"?: string,"material_id"?: string,"purchase_order_id"?: string,"quantity"?: number,"shopping_item_id"?: string | null,"unit"?: string,"unit_price_cents"?: number,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "purchase_order_items_material_id_workspace_id_fkey"
+      columns: ["material_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "materials"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "purchase_order_items_purchase_order_id_workspace_id_fkey"
+      columns: ["purchase_order_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "purchase_orders"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "purchase_order_items_shopping_item_id_workspace_id_fkey"
+      columns: ["shopping_item_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "shopping_items"
+      referencedColumns: ["id","workspace_id"]
+    }
+                  ]
+                },"purchase_orders": {
+                  Row: {
+                    "created_at": string,"created_by": string,"discount_cents": number,"expected_delivery": string | null,"freight_cents": number,"id": string,"invoice_path": string | null,"notes": string | null,"number": number,"project_id": string,"quotation_id": string | null,"status": Database["public"]['Enums']["po_status"],"supplier_id": string,"total_cents": number,"updated_at": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by": string,"discount_cents"?: number,"expected_delivery"?: string | null,"freight_cents"?: number,"id"?: string,"invoice_path"?: string | null,"notes"?: string | null,"number": number,"project_id": string,"quotation_id"?: string | null,"status"?: Database["public"]['Enums']["po_status"],"supplier_id": string,"total_cents": number,"updated_at"?: string,"workspace_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string,"discount_cents"?: number,"expected_delivery"?: string | null,"freight_cents"?: number,"id"?: string,"invoice_path"?: string | null,"notes"?: string | null,"number"?: number,"project_id"?: string,"quotation_id"?: string | null,"status"?: Database["public"]['Enums']["po_status"],"supplier_id"?: string,"total_cents"?: number,"updated_at"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "purchase_orders_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "projects"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "purchase_orders_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "v_project_finance"
+      referencedColumns: ["project_id","workspace_id"]
+    },{
+      foreignKeyName: "purchase_orders_quotation_id_workspace_id_fkey"
+      columns: ["quotation_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "quotations"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "purchase_orders_quotation_id_workspace_id_fkey"
+      columns: ["quotation_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "v_quotation_totals"
+      referencedColumns: ["quotation_id","workspace_id"]
+    },{
+      foreignKeyName: "purchase_orders_supplier_id_workspace_id_fkey"
+      columns: ["supplier_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "suppliers"
+      referencedColumns: ["id","workspace_id"]
+    }
+                  ]
+                },"quotation_items": {
+                  Row: {
+                    "id": string,"quantity": number,"quotation_id": string,"shopping_item_id": string,"unit_price_cents": number,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: string,"quantity": number,"quotation_id": string,"shopping_item_id": string,"unit_price_cents": number,"workspace_id": string
+                  }
+                  Update: {
+                    "id"?: string,"quantity"?: number,"quotation_id"?: string,"shopping_item_id"?: string,"unit_price_cents"?: number,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "quotation_items_quotation_id_workspace_id_fkey"
+      columns: ["quotation_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "quotations"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "quotation_items_quotation_id_workspace_id_fkey"
+      columns: ["quotation_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "v_quotation_totals"
+      referencedColumns: ["quotation_id","workspace_id"]
+    },{
+      foreignKeyName: "quotation_items_shopping_item_id_workspace_id_fkey"
+      columns: ["shopping_item_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "shopping_items"
+      referencedColumns: ["id","workspace_id"]
+    }
+                  ]
+                },"quotations": {
+                  Row: {
+                    "created_at": string,"created_by": string,"delivery_days": number | null,"discount_cents": number,"freight_cents": number,"id": string,"notes": string | null,"payment_terms": string | null,"project_id": string,"status": Database["public"]['Enums']["quotation_status"],"supplier_id": string,"valid_until": string | null,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by": string,"delivery_days"?: number | null,"discount_cents"?: number,"freight_cents"?: number,"id"?: string,"notes"?: string | null,"payment_terms"?: string | null,"project_id": string,"status"?: Database["public"]['Enums']["quotation_status"],"supplier_id": string,"valid_until"?: string | null,"workspace_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string,"delivery_days"?: number | null,"discount_cents"?: number,"freight_cents"?: number,"id"?: string,"notes"?: string | null,"payment_terms"?: string | null,"project_id"?: string,"status"?: Database["public"]['Enums']["quotation_status"],"supplier_id"?: string,"valid_until"?: string | null,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "quotations_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "projects"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "quotations_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "v_project_finance"
+      referencedColumns: ["project_id","workspace_id"]
+    },{
+      foreignKeyName: "quotations_supplier_id_workspace_id_fkey"
+      columns: ["supplier_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "suppliers"
+      referencedColumns: ["id","workspace_id"]
+    }
+                  ]
+                },"shopping_items": {
+                  Row: {
+                    "created_at": string,"created_by": string,"id": string,"material_id": string | null,"name": string,"needed_by": string | null,"notes": string | null,"priority": Database["public"]['Enums']["priority_level"],"project_id": string,"quantity": number,"stage_id": string | null,"status": Database["public"]['Enums']["shopping_status"],"unit": string,"updated_at": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by": string,"id"?: string,"material_id"?: string | null,"name": string,"needed_by"?: string | null,"notes"?: string | null,"priority"?: Database["public"]['Enums']["priority_level"],"project_id": string,"quantity": number,"stage_id"?: string | null,"status"?: Database["public"]['Enums']["shopping_status"],"unit"?: string,"updated_at"?: string,"workspace_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string,"id"?: string,"material_id"?: string | null,"name"?: string,"needed_by"?: string | null,"notes"?: string | null,"priority"?: Database["public"]['Enums']["priority_level"],"project_id"?: string,"quantity"?: number,"stage_id"?: string | null,"status"?: Database["public"]['Enums']["shopping_status"],"unit"?: string,"updated_at"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "shopping_items_material_id_workspace_id_fkey"
+      columns: ["material_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "materials"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "shopping_items_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "projects"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "shopping_items_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "v_project_finance"
+      referencedColumns: ["project_id","workspace_id"]
+    },{
+      foreignKeyName: "shopping_items_stage_id_project_id_fkey"
+      columns: ["stage_id","project_id"]
+isOneToOne: false
+      referencedRelation: "project_stages"
+      referencedColumns: ["id","project_id"]
+    },{
+      foreignKeyName: "shopping_items_stage_id_project_id_fkey"
+      columns: ["stage_id","project_id"]
+isOneToOne: false
+      referencedRelation: "v_stage_finance"
+      referencedColumns: ["stage_id","project_id"]
+    }
+                  ]
                 },"subscriptions": {
                   Row: {
                     "cancel_at_period_end": boolean,"created_at": string,"current_period_end": string | null,"id": string,"plan_code": string,"provider": string | null,"provider_customer_id": string | null,"provider_subscription_id": string | null,"status": Database["public"]['Enums']["subscription_status"],"trial_ends_at": string | null,"updated_at": string,"workspace_id": string
@@ -355,14 +679,14 @@ isOneToOne: true
                   ]
                 },"suppliers": {
                   Row: {
-                    "archived_at": string | null,"created_at": string,"document": string | null,"email": string | null,"id": string,"name": string,"notes": string | null,"phone": string | null,"workspace_id": string
+                    "archived_at": string | null,"category": string | null,"contact_name": string | null,"created_at": string,"document": string | null,"email": string | null,"id": string,"name": string,"notes": string | null,"phone": string | null,"workspace_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "archived_at"?: string | null,"created_at"?: string,"document"?: string | null,"email"?: string | null,"id"?: string,"name": string,"notes"?: string | null,"phone"?: string | null,"workspace_id": string
+                    "archived_at"?: string | null,"category"?: string | null,"contact_name"?: string | null,"created_at"?: string,"document"?: string | null,"email"?: string | null,"id"?: string,"name": string,"notes"?: string | null,"phone"?: string | null,"workspace_id": string
                   }
                   Update: {
-                    "archived_at"?: string | null,"created_at"?: string,"document"?: string | null,"email"?: string | null,"id"?: string,"name"?: string,"notes"?: string | null,"phone"?: string | null,"workspace_id"?: string
+                    "archived_at"?: string | null,"category"?: string | null,"contact_name"?: string | null,"created_at"?: string,"document"?: string | null,"email"?: string | null,"id"?: string,"name"?: string,"notes"?: string | null,"phone"?: string | null,"workspace_id"?: string
                   }
                   Relationships: [
                     {
@@ -387,16 +711,60 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
-                },"workers": {
+                },"worker_attendance": {
                   Row: {
-                    "archived_at": string | null,"created_at": string,"daily_rate_cents": number | null,"id": string,"name": string,"phone": string | null,"trade": string | null,"workspace_id": string
+                    "created_at": string,"created_by": string,"id": string,"notes": string | null,"payment_entry_id": string | null,"project_id": string,"status": Database["public"]['Enums']["attendance_status"],"work_date": string,"worker_id": string,"workspace_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "archived_at"?: string | null,"created_at"?: string,"daily_rate_cents"?: number | null,"id"?: string,"name": string,"phone"?: string | null,"trade"?: string | null,"workspace_id": string
+                    "created_at"?: string,"created_by": string,"id"?: string,"notes"?: string | null,"payment_entry_id"?: string | null,"project_id": string,"status"?: Database["public"]['Enums']["attendance_status"],"work_date": string,"worker_id": string,"workspace_id": string
                   }
                   Update: {
-                    "archived_at"?: string | null,"created_at"?: string,"daily_rate_cents"?: number | null,"id"?: string,"name"?: string,"phone"?: string | null,"trade"?: string | null,"workspace_id"?: string
+                    "created_at"?: string,"created_by"?: string,"id"?: string,"notes"?: string | null,"payment_entry_id"?: string | null,"project_id"?: string,"status"?: Database["public"]['Enums']["attendance_status"],"work_date"?: string,"worker_id"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "worker_attendance_payment_entry_id_workspace_id_fkey"
+      columns: ["payment_entry_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "financial_entries"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "worker_attendance_payment_entry_id_workspace_id_fkey"
+      columns: ["payment_entry_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "v_entries"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "worker_attendance_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "projects"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "worker_attendance_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "v_project_finance"
+      referencedColumns: ["project_id","workspace_id"]
+    },{
+      foreignKeyName: "worker_attendance_worker_id_workspace_id_fkey"
+      columns: ["worker_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "workers"
+      referencedColumns: ["id","workspace_id"]
+    }
+                  ]
+                },"workers": {
+                  Row: {
+                    "archived_at": string | null,"created_at": string,"daily_rate_cents": number | null,"document": string | null,"id": string,"name": string,"notes": string | null,"phone": string | null,"pix_key": string | null,"trade": string | null,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"created_at"?: string,"daily_rate_cents"?: number | null,"document"?: string | null,"id"?: string,"name": string,"notes"?: string | null,"phone"?: string | null,"pix_key"?: string | null,"trade"?: string | null,"workspace_id": string
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"created_at"?: string,"daily_rate_cents"?: number | null,"document"?: string | null,"id"?: string,"name"?: string,"notes"?: string | null,"phone"?: string | null,"pix_key"?: string | null,"trade"?: string | null,"workspace_id"?: string
                   }
                   Relationships: [
                     {
@@ -464,7 +832,27 @@ isOneToOne: false
                 }
           }
           Views: {
-            "v_entries": {
+            "v_account_balances": {
+                  Row: {
+                    "account_id": string | null,"archived_at": string | null,"balance_cents": number | null,"kind": Database["public"]['Enums']["account_kind"] | null,"name": string | null,"opening_balance_cents": number | null,"workspace_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                           "account_id"?: string | null,"archived_at"?: string | null,"balance_cents"?: never,"kind"?: Database["public"]['Enums']["account_kind"] | null,"name"?: string | null,"opening_balance_cents"?: number | null,"workspace_id"?: string | null
+                         }
+                        Update: {
+                           "account_id"?: string | null,"archived_at"?: string | null,"balance_cents"?: never,"kind"?: Database["public"]['Enums']["account_kind"] | null,"name"?: string | null,"opening_balance_cents"?: number | null,"workspace_id"?: string | null
+                         }
+                        Relationships: [
+                    {
+      foreignKeyName: "finance_accounts_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"v_entries": {
                   Row: {
                     "account_id": string | null,"amount_cents": number | null,"cancel_reason": string | null,"cancelled_at": string | null,"category_id": string | null,"competence_date": string | null,"created_at": string | null,"created_by": string | null,"description": string | null,"due_date": string | null,"from_account_id": string | null,"id": string | null,"idempotency_key": string | null,"installment_group_id": string | null,"installment_number": number | null,"installment_total": number | null,"kind": Database["public"]['Enums']["entry_kind"] | null,"last_paid_on": string | null,"notes": string | null,"open_cents": number | null,"paid_cents": number | null,"payment_method": Database["public"]['Enums']["payment_method"] | null,"project_id": string | null,"purchase_order_id": string | null,"receipt_path": string | null,"reversal_reason": string | null,"reversed_at": string | null,"source": Database["public"]['Enums']["entry_source"] | null,"stage_id": string | null,"status": string | null,"supplier_id": string | null,"updated_at": string | null,"worker_id": string | null,"workspace_id": string | null
                   }
@@ -477,6 +865,12 @@ isOneToOne: false
       referencedRelation: "finance_accounts"
       referencedColumns: ["id","workspace_id"]
     },{
+      foreignKeyName: "financial_entries_account_id_workspace_id_fkey"
+      columns: ["account_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "v_account_balances"
+      referencedColumns: ["account_id","workspace_id"]
+    },{
       foreignKeyName: "financial_entries_category_id_workspace_id_fkey"
       columns: ["category_id","workspace_id"]
 isOneToOne: false
@@ -488,6 +882,18 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "finance_accounts"
       referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "financial_entries_from_account_id_workspace_id_fkey"
+      columns: ["from_account_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "v_account_balances"
+      referencedColumns: ["account_id","workspace_id"]
+    },{
+      foreignKeyName: "financial_entries_po_fk"
+      columns: ["purchase_order_id"]
+isOneToOne: false
+      referencedRelation: "purchase_orders"
+      referencedColumns: ["id"]
     },{
       foreignKeyName: "financial_entries_project_id_workspace_id_fkey"
       columns: ["project_id","workspace_id"]
@@ -532,6 +938,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"v_inventory": {
+                  Row: {
+                    "balance": number | null,"last_movement_at": string | null,"material_id": string | null,"name": string | null,"project_id": string | null,"total_in": number | null,"total_out": number | null,"unit": string | null,"workspace_id": string | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "inventory_movements_material_id_workspace_id_fkey"
+      columns: ["material_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "materials"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "inventory_movements_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "projects"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "inventory_movements_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "v_project_finance"
+      referencedColumns: ["project_id","workspace_id"]
+    }
+                  ]
                 },"v_project_finance": {
                   Row: {
                     "budget_cents": number | null,"committed_cents": number | null,"contingency_cents": number | null,"contributions_cents": number | null,"income_received_cents": number | null,"overdue_cents": number | null,"paid_cents": number | null,"payable_cents": number | null,"project_id": string | null,"refunds_received_cents": number | null,"workspace_id": string | null
@@ -544,6 +976,32 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "workspaces"
       referencedColumns: ["id"]
+    }
+                  ]
+                },"v_quotation_totals": {
+                  Row: {
+                    "delivery_days": number | null,"discount_cents": number | null,"freight_cents": number | null,"item_count": number | null,"items_cents": number | null,"payment_terms": string | null,"project_id": string | null,"quotation_id": string | null,"status": Database["public"]['Enums']["quotation_status"] | null,"supplier_id": string | null,"total_cents": number | null,"valid_until": string | null,"workspace_id": string | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "quotations_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "projects"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "quotations_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "v_project_finance"
+      referencedColumns: ["project_id","workspace_id"]
+    },{
+      foreignKeyName: "quotations_supplier_id_workspace_id_fkey"
+      columns: ["supplier_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "suppliers"
+      referencedColumns: ["id","workspace_id"]
     }
                   ]
                 },"v_stage_finance": {
@@ -572,8 +1030,14 @@ isOneToOne: false
             "accept_workspace_invite":
 { Args: { "p_token": string }; Returns: string
                            },
+"check_rate_limit":
+{ Args: { "p_bucket": string,"p_max": number,"p_window_seconds": number }; Returns: boolean
+                           },
 "complete_onboarding":
 { Args: { "p": Json }; Returns: Json
+                           },
+"create_purchase_order":
+{ Args: { "p_billing": Json,"p_expected_delivery": string,"p_quotation": string }; Returns: string
                            },
 "create_workspace":
 { Args: { "p_kind"?: Database["public"]['Enums']["workspace_kind"],"p_name": string }; Returns: string
@@ -582,6 +1046,12 @@ isOneToOne: false
 { Args: { "p_amount_cents": number,"p_date": string,"p_project": string,"p_workspace": string }; Returns: {
               "amount_cents": number,"competence_date": string,"description": string,"id": string
             }[]
+                           },
+"pay_worker_attendance":
+{ Args: { "p_account": string,"p_amount_cents": number,"p_attendance_ids": (string)[],"p_method": string,"p_notes": string,"p_paid": boolean,"p_paid_on": string,"p_project": string,"p_worker": string }; Returns: string
+                           },
+"receive_purchase_order":
+{ Args: { "p_divergence": string,"p_items": Json,"p_notes": string,"p_po": string,"p_received_on": string }; Returns: string
                            },
 "record_entry":
 { Args: { "p": Json }; Returns: (string)[]
@@ -597,7 +1067,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "account_kind": "checking"|"savings"|"cash"|"credit_card"|"other","entry_kind": "expense"|"income"|"contribution"|"refund"|"transfer","entry_source": "app"|"whatsapp"|"web_assistant"|"import"|"automation","member_role": "owner"|"admin"|"partner"|"collaborator"|"foreman"|"engineer"|"viewer","member_status": "active"|"revoked","payment_method": "pix"|"cash"|"debit_card"|"credit_card"|"bank_slip"|"bank_transfer"|"check"|"other","project_situation": "planning"|"not_started"|"in_progress"|"finishing","project_status": "planning"|"in_progress"|"paused"|"finishing"|"completed"|"archived"|"cancelled","project_type": "residential_construction"|"residential_renovation"|"commercial_construction"|"commercial_renovation"|"build_to_sell"|"build_to_rent"|"other","subscription_status": "trialing"|"active"|"past_due"|"unpaid"|"cancelled"|"expired","workspace_kind": "person"|"family"|"partnership"|"investor"|"small_business"
+            "account_kind": "checking"|"savings"|"cash"|"credit_card"|"other","attendance_status": "present"|"half_day"|"absent","entry_kind": "expense"|"income"|"contribution"|"refund"|"transfer","entry_source": "app"|"whatsapp"|"web_assistant"|"import"|"automation","inventory_kind": "receipt"|"consumption"|"adjustment"|"return","member_role": "owner"|"admin"|"partner"|"collaborator"|"foreman"|"engineer"|"viewer","member_status": "active"|"revoked","payment_method": "pix"|"cash"|"debit_card"|"credit_card"|"bank_slip"|"bank_transfer"|"check"|"other","po_status": "open"|"partially_received"|"received"|"cancelled","priority_level": "low"|"normal"|"high"|"urgent","project_situation": "planning"|"not_started"|"in_progress"|"finishing","project_status": "planning"|"in_progress"|"paused"|"finishing"|"completed"|"archived"|"cancelled","project_type": "residential_construction"|"residential_renovation"|"commercial_construction"|"commercial_renovation"|"build_to_sell"|"build_to_rent"|"other","quotation_status": "open"|"selected"|"rejected","shopping_status": "pending"|"quoting"|"approved"|"purchased"|"partially_received"|"received"|"cancelled","subscription_status": "trialing"|"active"|"past_due"|"unpaid"|"cancelled"|"expired","workspace_kind": "person"|"family"|"partnership"|"investor"|"small_business"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -717,7 +1187,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "account_kind": ["checking", "savings", "cash", "credit_card", "other"],"entry_kind": ["expense", "income", "contribution", "refund", "transfer"],"entry_source": ["app", "whatsapp", "web_assistant", "import", "automation"],"member_role": ["owner", "admin", "partner", "collaborator", "foreman", "engineer", "viewer"],"member_status": ["active", "revoked"],"payment_method": ["pix", "cash", "debit_card", "credit_card", "bank_slip", "bank_transfer", "check", "other"],"project_situation": ["planning", "not_started", "in_progress", "finishing"],"project_status": ["planning", "in_progress", "paused", "finishing", "completed", "archived", "cancelled"],"project_type": ["residential_construction", "residential_renovation", "commercial_construction", "commercial_renovation", "build_to_sell", "build_to_rent", "other"],"subscription_status": ["trialing", "active", "past_due", "unpaid", "cancelled", "expired"],"workspace_kind": ["person", "family", "partnership", "investor", "small_business"]
+            "account_kind": ["checking", "savings", "cash", "credit_card", "other"],"attendance_status": ["present", "half_day", "absent"],"entry_kind": ["expense", "income", "contribution", "refund", "transfer"],"entry_source": ["app", "whatsapp", "web_assistant", "import", "automation"],"inventory_kind": ["receipt", "consumption", "adjustment", "return"],"member_role": ["owner", "admin", "partner", "collaborator", "foreman", "engineer", "viewer"],"member_status": ["active", "revoked"],"payment_method": ["pix", "cash", "debit_card", "credit_card", "bank_slip", "bank_transfer", "check", "other"],"po_status": ["open", "partially_received", "received", "cancelled"],"priority_level": ["low", "normal", "high", "urgent"],"project_situation": ["planning", "not_started", "in_progress", "finishing"],"project_status": ["planning", "in_progress", "paused", "finishing", "completed", "archived", "cancelled"],"project_type": ["residential_construction", "residential_renovation", "commercial_construction", "commercial_renovation", "build_to_sell", "build_to_rent", "other"],"quotation_status": ["open", "selected", "rejected"],"shopping_status": ["pending", "quoting", "approved", "purchased", "partially_received", "received", "cancelled"],"subscription_status": ["trialing", "active", "past_due", "unpaid", "cancelled", "expired"],"workspace_kind": ["person", "family", "partnership", "investor", "small_business"]
           }
         }
 } as const

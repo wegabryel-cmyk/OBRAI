@@ -11,6 +11,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { PaymentForm, CloseEntryForm } from "@/components/finance/entry-actions";
+import { ReceiptUpload } from "@/components/files/bound-uploads";
+import { signedUrl } from "@/domains/files/signed";
+import { EntryHistory } from "@/components/finance/entry-history";
 
 export const metadata: Metadata = { title: "Lançamento" };
 
@@ -34,6 +37,7 @@ export default async function EntryPage({ params }: PageProps<"/financeiro/[id]"
   const closed = status === "cancelled" || status === "reversed";
   const paidPct = Number(e.amount_cents) ? Math.floor((Number(e.paid_cents) * 100) / Number(e.amount_cents)) : 0;
   const hasPayments = (payments ?? []).some((p) => !p.reversed_at);
+  const receiptUrl = await signedUrl(supabase, e.receipt_path);
 
   return (
     <div className="max-w-3xl space-y-5">
@@ -65,6 +69,10 @@ export default async function EntryPage({ params }: PageProps<"/financeiro/[id]"
             {e.installment_number && <Item k="Parcela" v={`${e.installment_number} de ${e.installment_total}`} />}
           </dl>
           {e.notes && <p className="rounded-md bg-surface-muted p-3 text-sm">{e.notes}</p>}
+          <div className="flex flex-wrap items-center gap-3">
+            {receiptUrl && <a href={receiptUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-primary underline">Ver comprovante</a>}
+            {!closed && can(ctx.role, "finance.write") && <ReceiptUpload workspaceId={ctx.workspaceId} projectId={e.project_id} entryId={e.id!} hasReceipt={!!e.receipt_path} />}
+          </div>
           {closed && <p className="rounded-md bg-surface-muted p-3 text-sm">{status === "reversed" ? `Estornado: ${e.reversal_reason}` : `Cancelado: ${e.cancel_reason}`}</p>}
         </CardContent>
       </Card>
@@ -103,6 +111,8 @@ export default async function EntryPage({ params }: PageProps<"/financeiro/[id]"
           )}
         </CardContent>
       </Card>
+
+      {can(ctx.role, "audit.read") && <EntryHistory entryId={e.id!} />}
 
       {!closed && can(ctx.role, "finance.write") && (
         <CloseEntryForm entryId={e.id!} mode={hasPayments ? "reverse" : "cancel"} allowed={hasPayments ? can(ctx.role, "budget.revise") : true} />

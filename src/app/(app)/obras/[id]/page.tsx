@@ -16,6 +16,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Stat } from "@/components/dashboard/stat";
 import { StagesTable } from "@/components/projects/stages-table";
 import { BudgetDialog } from "@/components/projects/budget-dialog";
+import { CoverUpload } from "@/components/files/bound-uploads";
+import { signedUrl } from "@/domains/files/signed";
 
 export async function generateMetadata({ params }: PageProps<"/obras/[id]">): Promise<Metadata> {
   const { id } = await params;
@@ -47,6 +49,7 @@ export default async function ProjectPage({ params }: PageProps<"/obras/[id]">) 
   const forecast = costForecast(st, committed);
   const alert = budgetAlert(budget, committed, p.budget_alert_thresholds ?? undefined);
   const plannedSum = st.reduce((a, s) => a + Number(s.planned_cents), 0);
+  const coverUrl = await signedUrl(supabase, p.cover_path);
 
   return (
     <div className="space-y-6">
@@ -60,6 +63,18 @@ export default async function ProjectPage({ params }: PageProps<"/obras/[id]">) 
         {p.area_m2 && <span className="flex items-center gap-1"><Ruler className="size-3.5" aria-hidden />{String(p.area_m2).replace(".", ",")} m²</span>}
         {(p.start_date || p.expected_end_date) && <span className="flex items-center gap-1"><CalendarDays className="size-3.5" aria-hidden />{formatDate(p.start_date)} → {formatDate(p.expected_end_date)}</span>}
       </div>
+
+      {(coverUrl || can(ctx.role, "project.update")) && (
+        <div className="relative overflow-hidden rounded-lg border bg-surface-muted">
+          {coverUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element -- URL assinada temporária de bucket privado
+            <img src={coverUrl} alt={`Foto da obra ${p.name}`} className="h-44 w-full object-cover sm:h-56" />
+          ) : (
+            <div className="flex h-24 items-center justify-center text-sm text-muted-foreground">Sem foto de capa</div>
+          )}
+          {can(ctx.role, "project.update") && <div className="absolute bottom-3 right-3"><CoverUpload workspaceId={ctx.workspaceId} projectId={p.id} hasCover={!!coverUrl} /></div>}
+        </div>
+      )}
 
       <nav aria-label="Seções da obra" className="flex flex-wrap gap-2 text-sm">
         <span className="rounded-full bg-primary-soft px-3 py-1 font-medium text-primary-soft-foreground" aria-current="page">Visão geral</span>

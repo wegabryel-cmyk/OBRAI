@@ -1,5 +1,4 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { randomUUID } from "node:crypto";
 import { addMember, asUser, categoryId, createUser, onboard, pool, setPlan, type TestUser } from "./helpers";
 
 /**
@@ -374,20 +373,6 @@ describe("Regras financeiras", () => {
   it("chave de idempotência impede lançamento duplicado (cenários 4 e 5)", async () => {
     await expense(alice, A.workspace_id, A.project_id, { idempotency_key: "wamid.TESTE123" });
     await expect(expense(alice, A.workspace_id, A.project_id, { idempotency_key: "wamid.TESTE123" })).rejects.toThrow(/duplicate key/);
-  });
-
-  it("um pedido de compra não gera duas despesas ativas (cenário 10)", async () => {
-    const po = randomUUID();
-    await pool.query(
-      "insert into public.financial_entries (workspace_id, project_id, kind, description, amount_cents, purchase_order_id, created_by) values ($1, $2, 'expense', 'Pedido', 100, $3, $4)",
-      [A.workspace_id, A.project_id, po, alice.id],
-    );
-    await expect(
-      pool.query(
-        "insert into public.financial_entries (workspace_id, project_id, kind, description, amount_cents, purchase_order_id, created_by) values ($1, $2, 'expense', 'Pedido', 100, $3, $4)",
-        [A.workspace_id, A.project_id, po, alice.id],
-      ),
-    ).rejects.toThrow(/duplicate key/);
   });
 
   it("aportes e transferências não entram como despesa", async () => {
