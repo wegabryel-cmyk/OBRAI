@@ -37,3 +37,11 @@ export const ENTRY_SOURCES = {
   import: "Importação",
   automation: "Automação",
 } as const;
+
+export const ACCOUNT_KINDS = {
+  checking: "Conta corrente",
+  savings: "Poupança",
+  cash: "Dinheiro em espécie",
+  credit_card: "Cartão de crédito",
+  other: "Outra",
+} as const;

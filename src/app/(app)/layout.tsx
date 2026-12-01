@@ -9,11 +9,11 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="flex min-h-dvh">
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-surface focus:p-2">Pular para o conteúdo</a>
-      <Sidebar workspaces={workspaces} activeId={ctx.workspaceId} />
+      <div className="contents print:hidden"><Sidebar workspaces={workspaces} activeId={ctx.workspaceId} /></div>
       <div className="flex min-w-0 flex-1 flex-col">
-        <main id="conteudo" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-5 sm:px-6 lg:px-8 lg:pb-10 lg:pt-8">{children}</main>
+        <main id="conteudo" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-5 sm:px-6 lg:px-8 lg:pb-10 lg:pt-8 print:max-w-none print:p-0">{children}</main>
       </div>
-      <BottomNav />
+      <div className="print:hidden"><BottomNav /></div>
     </div>
   );
 }

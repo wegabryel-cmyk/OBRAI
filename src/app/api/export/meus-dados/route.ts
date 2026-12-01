@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { allowRequest, RATE_LIMITS } from "@/lib/rate-limit";
 import { getCurrentUser } from "@/lib/auth/dal";
 import { logger } from "@/lib/logger";
 
@@ -8,6 +9,9 @@ export async function GET() {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const supabase = await createClient();
+  if (!(await allowRequest(supabase, "export", RATE_LIMITS.export.max, RATE_LIMITS.export.window))) {
+    return NextResponse.json({ error: "Muitas exportações em pouco tempo. Aguarde alguns minutos." }, { status: 429 });
+  }
   const [profile, consents, memberships, workspaces, projects, stages, entries, payments, suppliers, workers] = await Promise.all([
     supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
     supabase.from("user_consents").select("purpose, document_version, granted_at, revoked_at").eq("user_id", user.id),

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Download, Plus, Receipt } from "lucide-react";
+import { Download, Plus, Receipt, Upload } from "lucide-react";
 import { requireWorkspace } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
 import { can } from "@/domains/access/roles";
@@ -65,6 +65,7 @@ export default async function FinancePage({ searchParams }: PageProps<"/financei
     <div>
       <PageHeader title="Financeiro" description="Despesas, contas a pagar, aportes e pagamentos."
         actions={<>
+          {can(ctx.role, "finance.write") && <Button asChild variant="outline"><Link href="/financeiro/importar"><Upload /> <span className="hidden sm:inline">Importar</span></Link></Button>}
           <Button asChild variant="outline"><a href={`/api/export/financeiro${exportQs ? `?${exportQs}` : ""}`}><Download /> <span className="hidden sm:inline">Exportar CSV</span></a></Button>
           {can(ctx.role, "finance.write") && <Button asChild><Link href={`/financeiro/novo${obra ? `?obra=${obra}` : ""}`}><Plus /> Novo</Link></Button>}
         </>} />

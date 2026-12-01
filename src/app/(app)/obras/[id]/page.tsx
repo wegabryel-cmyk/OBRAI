@@ -18,6 +18,7 @@ import { StagesTable } from "@/components/projects/stages-table";
 import { BudgetDialog } from "@/components/projects/budget-dialog";
 import { CoverUpload } from "@/components/files/bound-uploads";
 import { signedUrl } from "@/domains/files/signed";
+import { ProjectNav } from "@/components/projects/project-nav";
 
 export async function generateMetadata({ params }: PageProps<"/obras/[id]">): Promise<Metadata> {
   const { id } = await params;
@@ -25,8 +26,6 @@ export async function generateMetadata({ params }: PageProps<"/obras/[id]">): Pr
   const { data } = await supabase.from("projects").select("name").eq("id", id).maybeSingle();
   return { title: data?.name ?? "Obra" };
 }
-
-const UPCOMING_SECTIONS = ["Compras", "Materiais", "Equipe", "Cronograma", "Diário", "Documentos", "Relatórios"];
 
 export default async function ProjectPage({ params }: PageProps<"/obras/[id]">) {
   const { id } = await params;
@@ -76,13 +75,7 @@ export default async function ProjectPage({ params }: PageProps<"/obras/[id]">) 
         </div>
       )}
 
-      <nav aria-label="Seções da obra" className="flex flex-wrap gap-2 text-sm">
-        <span className="rounded-full bg-primary-soft px-3 py-1 font-medium text-primary-soft-foreground" aria-current="page">Visão geral</span>
-        <Link href={`/financeiro?obra=${p.id}`} className="rounded-full border px-3 py-1 hover:bg-surface-muted">Financeiro</Link>
-        <a href="#orcamento" className="rounded-full border px-3 py-1 hover:bg-surface-muted">Orçamento</a>
-        {can(ctx.role, "project.update") && <Link href={`/obras/${p.id}/editar`} className="rounded-full border px-3 py-1 hover:bg-surface-muted">Configurações</Link>}
-        {UPCOMING_SECTIONS.map((s) => <span key={s} className="rounded-full border border-dashed px-3 py-1 text-muted-foreground" title="Em desenvolvimento">{s}</span>)}
-      </nav>
+      <ProjectNav projectId={p.id} active="overview" />
 
       {alert && (
         <p className={alert.level === "over" || alert.level === 100 ? "rounded-lg bg-danger-soft p-3 text-sm text-danger" : "rounded-lg bg-accent-soft p-3 text-sm text-accent-foreground"} role="status">

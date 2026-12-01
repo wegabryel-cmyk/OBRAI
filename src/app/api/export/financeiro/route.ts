@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { allowRequest, RATE_LIMITS } from "@/lib/rate-limit";
 import { getCurrentUser, getMemberships, WORKSPACE_COOKIE } from "@/lib/auth/dal";
 import { ENTRY_KINDS, ENTRY_STATUS, type EntryKind, type EntryStatus } from "@/domains/finance/constants";
 
@@ -28,6 +29,9 @@ export async function GET(req: NextRequest) {
 
   const sp = req.nextUrl.searchParams;
   const supabase = await createClient();
+  if (!(await allowRequest(supabase, "export", RATE_LIMITS.export.max, RATE_LIMITS.export.window))) {
+    return NextResponse.json({ error: "Muitas exportações em pouco tempo. Aguarde alguns minutos." }, { status: 429 });
+  }
   let q = supabase.from("v_entries")
     .select("competence_date, due_date, kind, description, amount_cents, paid_cents, open_cents, status, source, project_id")
     .eq("workspace_id", ws).order("competence_date").limit(10000);

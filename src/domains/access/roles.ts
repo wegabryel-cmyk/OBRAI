@@ -36,6 +36,13 @@ export type Permission =
   | "budget.revise"
   | "finance.write"
   | "finance.read"
+  | "finance.manage"
+  | "purchases.write"
+  | "labor.write"
+  | "schedule.write"
+  | "diary.write"
+  | "documents.write"
+  | "assistant.use"
   | "progress.update"
   | "audit.read";
 
@@ -49,6 +56,13 @@ const MATRIX: Record<Permission, readonly Role[]> = {
   "budget.revise": ["owner", "admin", "partner"],
   "finance.write": ["owner", "admin", "partner", "collaborator", "foreman"],
   "finance.read": ["owner", "admin", "partner", "collaborator", "foreman", "engineer", "viewer"],
+  "finance.manage": ["owner", "admin", "partner"],
+  "purchases.write": ["owner", "admin", "partner", "collaborator", "foreman"],
+  "labor.write": ["owner", "admin", "partner", "collaborator", "foreman"],
+  "schedule.write": ["owner", "admin", "partner", "collaborator", "foreman", "engineer"],
+  "diary.write": ["owner", "admin", "partner", "collaborator", "foreman", "engineer"],
+  "documents.write": ["owner", "admin", "partner", "collaborator", "foreman", "engineer"],
+  "assistant.use": ["owner", "admin", "partner", "collaborator", "foreman", "engineer", "viewer"],
   "progress.update": ["owner", "admin", "partner", "collaborator", "foreman"],
   "audit.read": ["owner", "admin"],
 };

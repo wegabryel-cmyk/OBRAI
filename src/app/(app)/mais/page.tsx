@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronRight, CreditCard, KeyRound, LogOut, ShieldCheck, User, Users } from "lucide-react";
+import { ChevronRight, CreditCard, HardHat, KeyRound, Landmark, LogOut, ShieldCheck, Truck, User, Users } from "lucide-react";
 import { requireWorkspace } from "@/lib/auth/dal";
 import { ROLE_LABELS } from "@/domains/access/roles";
 import { signOutAction } from "@/domains/auth/actions";
@@ -15,6 +15,9 @@ export default async function MorePage() {
   const ctx = await requireWorkspace();
   const items = [
     { href: "/mais/perfil", label: "Meus dados", icon: User },
+    { href: "/mais/financeiro", label: "Contas, categorias e transferências", icon: Landmark },
+    { href: "/fornecedores", label: "Fornecedores", icon: Truck },
+    { href: "/mao-de-obra", label: "Mão de obra (trabalhadores e diárias)", icon: HardHat },
     { href: "/mais/equipe", label: "Pessoas e permissões", icon: Users },
     { href: "/mais/plano", label: "Plano e limites", icon: CreditCard },
     { href: "/mais/seguranca", label: "Segurança e acesso", icon: KeyRound },
