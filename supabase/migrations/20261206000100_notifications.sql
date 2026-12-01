@@ -82,7 +82,7 @@ create table public.notifications (
   type public.notification_type not null,
   title text not null check (char_length(title) <= 120),
   body text not null check (char_length(body) <= 600),
-  link text check (link is null or link ~ '^/[A-Za-z0-9/_?=&%.-]*$'),
+  link text check (link is null or link ~ '^/([A-Za-z0-9_-][A-Za-z0-9/_?=&%.-]*)?$'),
   dedupe_key text not null,
   created_at timestamptz not null default now(),
   read_at timestamptz,

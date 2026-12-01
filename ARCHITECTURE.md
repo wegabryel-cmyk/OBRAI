@@ -45,9 +45,16 @@ Webhooks (WhatsApp, Asaas) ──► Route Handlers autenticados ──► clien
 ## Fonte única de verdade financeira
 Saldos e totais nunca são armazenados; são derivados em views (`v_entries`, `v_project_finance`, `v_stage_finance`). Ver `DATABASE.md`.
 
-## Integrações externas (planejado)
-Interfaces independentes de fornecedor:
-- `AiProvider` (OpenAI inicial, Anthropic possível) — `docs/AI_ASSISTANT.md`.
-- `MessagingChannel` (WhatsApp Cloud API) — `docs/WHATSAPP_INTEGRATION.md`.
-- `BillingGateway` (Asaas inicial) — `docs/BILLING.md`.
-Tarefas assíncronas: fila persistente em Postgres (`background_jobs` com `FOR UPDATE SKIP LOCKED`) acionada por cron autenticado (`CRON_SECRET`).
+## Integrações externas
+Adaptadores independentes de fornecedor (credenciais em variáveis de ambiente; sem credenciais, a interface mostra "em breve"):
+- IA: `AssistantEngine` / `ClaudeEngine` (`src/domains/assistant`) — `docs/AI_ASSISTANT.md`.
+- WhatsApp Cloud API: `src/domains/whatsapp` (assinatura, parser, comandos, processador, envio Graph) — `docs/WHATSAPP_INTEGRATION.md`.
+- Cobrança: `BillingGateway` / `AsaasGateway` (`src/domains/billing`) — `docs/BILLING.md`.
+
+Tarefas assíncronas: filas em Postgres (`whatsapp_inbound`/`whatsapp_outbound` com `FOR UPDATE SKIP LOCKED`, novas tentativas exponenciais e dead letter) e geradores idempotentes (`generate_notifications`, `expire_subscriptions`), acionados por rotas `/api/jobs/*` protegidas por `CRON_SECRET`.
+
+## Áreas da aplicação
+- `(site)` e `(legal)`: site público e documentos.
+- `(auth)`: login e cadastro.
+- `(app)`: área do cliente.
+- `(admin)/admin`: painel do superadministrador (404 para os demais).

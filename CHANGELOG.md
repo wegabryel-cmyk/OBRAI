@@ -4,6 +4,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não publicado]
 ### Adicionado
+- Fase 10: validação local completa (74 unitários, 105 de banco/RLS, 14 e2e), revisão de segurança (link de aviso restrito a caminhos internos, fonte única de superadmin em `platform_admins`) e documentação atualizada com a lista de bloqueios externos em PROGRESS.md.
 - Fase 9: site comercial com início (dores, solução, demonstração ilustrativa do assistente, módulos, benefícios, planos do banco, perguntas frequentes, chamada final), páginas Funcionalidades, Planos, Sobre, Contato e Central de ajuda; SEO com metadados, Open Graph (imagem gerada), sitemap, robots e dados estruturados (Organization, SoftwareApplication, FAQPage). Sem depoimentos ou números inventados; sem analytics.
 - Fase 8: cobrança com adaptador Asaas (assinatura mensal e pagamento único), checkout com preço e cupom calculados no banco, webhook autenticado e idempotente como único caminho de ativação, histórico de cobranças, período de teste, cancelamento no fim do período, expiração diária, créditos de IA extras e painel de superadministrador (métricas, planos, cupons, assinaturas) com auditoria. Não testado contra o Asaas real.
 - Fase 7: motor de avisos no app (vencimentos, entregas, estoque mínimo, tarefas atrasadas, orçamento 90%/estouro, resumos semanal e mensal), lembretes personalizados com repetição e fuso local, preferências (fuso, horário, antecedência, tipos, silenciar), sino com contagem de não lidos e job agendado protegido por CRON_SECRET.

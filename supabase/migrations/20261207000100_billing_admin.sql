@@ -575,3 +575,7 @@ begin
     execute format('grant execute on function %s to authenticated', f);
   end loop;
 end $$;
+
+-- profiles.is_platform_admin (Fase 1) fica obsoleto: a fonte única passa a ser platform_admins.
+insert into public.platform_admins (user_id) select id from public.profiles where is_platform_admin on conflict do nothing;
+comment on column public.profiles.is_platform_admin is 'Obsoleto: use public.platform_admins.';

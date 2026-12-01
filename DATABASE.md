@@ -16,9 +16,24 @@ Postgres 17 (Supabase). Migrations em `supabase/migrations/` (aplicadas em ordem
 | `20261201000200_projects_budget.sql` | Obras, acesso por obra, etapas, revisões de orçamento, categorias, fornecedores, trabalhadores, contas; RPCs `revise_budget`, `transfer_stage_budget` |
 | `20261201000300_finance.sql` | Lançamentos, pagamentos, regras de consistência, views financeiras, RPCs `record_entry`, `find_possible_duplicates` |
 | `20261201000400_plans_onboarding_storage.sql` | Planos, assinaturas, limites por trigger, consentimentos, RPC `complete_onboarding`, bucket privado `workspace-files` |
+| `20261202000100_finance_accounts_ratelimit.sql` | Contas e transferências, comprovantes, limite de requisições persistente (`private.rate_limits`) |
+| `20261202000200_purchases_inventory_labor.sql` | Materiais, lista de compras, cotações, pedidos (`create_purchase_order`), recebimentos, estoque, presença e diárias |
+| `20261203000100_schedule_diary_documents.sql` | Tarefas, dependências (sem ciclos), linha de base, diário (rascunho/publicado), documentos com limite de armazenamento |
+| `20261204000100_assistant_pending_actions.sql` | Ações pendentes da IA (`confirm_pending_action`, `revise_pending_action`), histórico de mensagens, uso de IA, histórico de preços |
+| `20261205000100_whatsapp.sql` | Códigos de vínculo (hash), vínculos número↔pessoa, fila de entrada (dedupe por wamid) e saída com novas tentativas e dead letter |
+| `20261206000100_notifications.sql` | Preferências, notificações, lembretes, estoque mínimo, gerador idempotente `generate_notifications` |
+| `20261207000100_billing_admin.sql` | Cobranças, eventos do gateway, cupons, créditos de IA, teste, cancelamento, expiração, superadmin com auditoria |
 
 ## Entidades atuais
-`profiles`, `workspaces`, `workspace_members`, `workspace_invites`, `member_project_access`, `audit_logs`, `projects`, `project_stages`, `budget_revisions`, `finance_categories`, `suppliers`, `workers`, `finance_accounts`, `financial_entries`, `entry_payments`, `plans`, `subscriptions`, `user_consents`.
+`profiles`, `workspaces`, `workspace_members`, `workspace_invites`, `member_project_access`, `audit_logs`, `projects`, `project_stages`, `budget_revisions`, `finance_categories`, `suppliers`, `workers`, `finance_accounts`, `financial_entries`, `entry_payments`, `plans`, `subscriptions`, `user_consents`,
+`materials`, `shopping_items`, `quotations`, `quotation_items`, `purchase_orders`, `purchase_order_items`, `material_receipts`, `material_receipt_items`, `inventory_movements`, `worker_attendance`,
+`project_tasks`, `task_dependencies`, `diary_entries`, `documents`,
+`ai_pending_actions`, `ai_messages`, `ai_usage`, `ai_credit_grants`,
+`whatsapp_link_codes`, `whatsapp_links`, `whatsapp_link_attempts`, `whatsapp_inbound`, `whatsapp_outbound`,
+`notification_preferences`, `notifications`, `reminders`,
+`billing_charges`, `billing_events`, `coupons`, `platform_admins`, `admin_audit_logs`.
+
+Tabelas de fila/integração (`whatsapp_*`, `billing_events`) têm RLS ativo sem políticas para clientes: só RPCs `SECURITY DEFINER` e o servidor (chave secreta) acessam.
 
 ### Normalização em relação ao modelo conceitual (seção 35)
 - `roles`/`permissions`/`role_permissions` → enum `member_role` + funções `private.can_*` + matriz `src/domains/access/roles.ts` (papéis fixos do produto; menos superfície de erro). Reavaliar se surgirem papéis customizáveis.

@@ -23,13 +23,20 @@
 | Escalada de privilégio | Trigger impede o usuário de alterar `is_platform_admin`; ninguém convida como proprietário; proprietário não pode ser revogado |
 | Convites | Token de 256 bits; só o hash SHA-256 é armazenado; vinculado ao e-mail; uso único; expira em 7 dias |
 
+## Implementado nas fases 5–9
+- Limite de requisições persistente (exportações, importação, assistente, códigos de WhatsApp, checkout).
+- Webhook da Meta: HMAC `X-Hub-Signature-256` em tempo constante sobre o corpo bruto; dedupe por wamid.
+- Webhook do Asaas: token `asaas-access-token` em tempo constante; idempotência por id do evento; ativação só por pagamento confirmado com valor conferido.
+- Jobs (`/api/jobs/*`): `Authorization: Bearer CRON_SECRET` (≥ 16 caracteres; sem segredo, fechados).
+- WhatsApp executa como a própria pessoa (RLS); vínculo por código de uso único guardado como hash, com bloqueio contra força bruta; auditoria sem o número completo.
+- Superadmin: tabela `platform_admins`, painel responde 404 para os demais, ações exigem justificativa e geram `admin_audit_logs`; o painel não lê dados das obras.
+- Dados pessoais: CPF/CNPJ do pagador vai só ao Asaas; mensagens do WhatsApp apagadas após 30 dias; avisos lidos após 90 dias.
+
 ## Pendente antes da produção (bloqueadores)
-- Rate limiting persistente para rotas da aplicação (exportações, webhooks, APIs futuras).
 - Content-Security-Policy com nonce.
-- Exigir MFA (aal2) para superadministradores e, opcionalmente, para owners.
-- Painel de superadministrador sem acesso silencioso a dados (fase 8), com trilha de auditoria de acesso.
-- Webhooks: validação de assinatura `X-Hub-Signature-256` (Meta) e token Asaas, idempotência por `event_id` (fases 6 e 8).
+- Exigir MFA (aal2) para superadministradores e, opcionalmente, para proprietários.
 - Sentry/monitoramento e alertas de segurança.
+- Validar integrações reais (Anthropic, Meta, Asaas) em staging.
 - Revisão jurídica das políticas e pentest externo.
 
 ## Reportar vulnerabilidades
