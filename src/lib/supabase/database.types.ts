@@ -23,7 +23,85 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "audit_logs": {
+            "ai_messages": {
+                  Row: {
+                    "channel": Database["public"]['Enums']["assistant_channel"],"content": string,"created_at": string,"id": string,"pending_action_ids": (string)[] | null,"role": string,"user_id": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "channel"?: Database["public"]['Enums']["assistant_channel"],"content": string,"created_at"?: string,"id"?: string,"pending_action_ids"?: (string)[] | null,"role": string,"user_id": string,"workspace_id": string
+                  }
+                  Update: {
+                    "channel"?: Database["public"]['Enums']["assistant_channel"],"content"?: string,"created_at"?: string,"id"?: string,"pending_action_ids"?: (string)[] | null,"role"?: string,"user_id"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ai_messages_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"ai_pending_actions": {
+                  Row: {
+                    "channel": Database["public"]['Enums']["assistant_channel"],"confirmed_at": string | null,"created_at": string,"expires_at": string,"id": string,"kind": Database["public"]['Enums']["pending_action_kind"],"payload": NonNullable<Json>,"payload_hash": string | null,"project_id": string | null,"result_ids": (string)[] | null,"status": Database["public"]['Enums']["pending_action_status"],"summary": string,"supersedes_id": string | null,"user_id": string,"version": number,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "channel"?: Database["public"]['Enums']["assistant_channel"],"confirmed_at"?: string | null,"created_at"?: string,"expires_at"?: string,"id"?: string,"kind": Database["public"]['Enums']["pending_action_kind"],"payload": NonNullable<Json>,"payload_hash"?: never,"project_id"?: string | null,"result_ids"?: (string)[] | null,"status"?: Database["public"]['Enums']["pending_action_status"],"summary": string,"supersedes_id"?: string | null,"user_id": string,"version"?: number,"workspace_id": string
+                  }
+                  Update: {
+                    "channel"?: Database["public"]['Enums']["assistant_channel"],"confirmed_at"?: string | null,"created_at"?: string,"expires_at"?: string,"id"?: string,"kind"?: Database["public"]['Enums']["pending_action_kind"],"payload"?: NonNullable<Json>,"payload_hash"?: never,"project_id"?: string | null,"result_ids"?: (string)[] | null,"status"?: Database["public"]['Enums']["pending_action_status"],"summary"?: string,"supersedes_id"?: string | null,"user_id"?: string,"version"?: number,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ai_pending_actions_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "projects"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "ai_pending_actions_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "v_project_finance"
+      referencedColumns: ["project_id","workspace_id"]
+    },{
+      foreignKeyName: "ai_pending_actions_supersedes_id_fkey"
+      columns: ["supersedes_id"]
+isOneToOne: false
+      referencedRelation: "ai_pending_actions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "ai_pending_actions_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"ai_usage": {
+                  Row: {
+                    "credits_used": number,"input_tokens": number,"month": string,"output_tokens": number,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "credits_used"?: number,"input_tokens"?: number,"month": string,"output_tokens"?: number,"workspace_id": string
+                  }
+                  Update: {
+                    "credits_used"?: number,"input_tokens"?: number,"month"?: string,"output_tokens"?: number,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ai_usage_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"audit_logs": {
                   Row: {
                     "action": string,"actor_id": string | null,"after_data": Json | null,"before_data": Json | null,"created_at": string,"entity": string,"entity_id": string | null,"id": number,"workspace_id": string | null
                   }
@@ -1140,6 +1218,14 @@ isOneToOne: false
       referencedColumns: ["project_id","workspace_id"]
     }
                   ]
+                },"v_price_history": {
+                  Row: {
+                    "date": string | null,"item": string | null,"project_id": string | null,"quantity": number | null,"source": string | null,"supplier_id": string | null,"supplier_name": string | null,"unit": string | null,"unit_price_cents": number | null,"workspace_id": string | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    
+                  ]
                 },"v_project_finance": {
                   Row: {
                     "budget_cents": number | null,"committed_cents": number | null,"contingency_cents": number | null,"contributions_cents": number | null,"income_received_cents": number | null,"overdue_cents": number | null,"paid_cents": number | null,"payable_cents": number | null,"project_id": string | null,"refunds_received_cents": number | null,"workspace_id": string | null
@@ -1256,6 +1342,12 @@ isOneToOne: false
 "complete_onboarding":
 { Args: { "p": Json }; Returns: Json
                            },
+"confirm_pending_action":
+{ Args: { "p_hash": string,"p_id": string }; Returns: (string)[]
+                           },
+"consume_ai_credit":
+{ Args: { "p_workspace": string }; Returns: boolean
+                           },
 "create_purchase_order":
 { Args: { "p_billing": Json,"p_expected_delivery": string,"p_quotation": string }; Returns: string
                            },
@@ -1273,6 +1365,9 @@ isOneToOne: false
 "receive_purchase_order":
 { Args: { "p_divergence": string,"p_items": Json,"p_notes": string,"p_po": string,"p_received_on": string }; Returns: string
                            },
+"record_ai_tokens":
+{ Args: { "p_input": number,"p_output": number,"p_workspace": string }; Returns: undefined
+                           },
 "record_entry":
 { Args: { "p": Json }; Returns: (string)[]
                            },
@@ -1281,6 +1376,9 @@ isOneToOne: false
                            },
 "revise_budget":
 { Args: { "p_budget_cents": number,"p_contingency_cents": number,"p_project": string,"p_reason": string,"p_stages": Json }; Returns: number
+                           },
+"revise_pending_action":
+{ Args: { "p_payload": Json,"p_previous": string,"p_summary": string }; Returns: string
                            },
 "revoke_workspace_member":
 { Args: { "p_user": string,"p_workspace": string }; Returns: undefined
@@ -1295,7 +1393,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "account_kind": "checking"|"savings"|"cash"|"credit_card"|"other","attendance_status": "present"|"half_day"|"absent","diary_status": "draft"|"published","document_category": "architectural"|"structural"|"electrical"|"plumbing"|"contract"|"permit"|"art_rrt"|"invoice"|"receipt"|"quote"|"proof"|"photo"|"warranty"|"manual"|"video"|"audio"|"other","entry_kind": "expense"|"income"|"contribution"|"refund"|"transfer","entry_source": "app"|"whatsapp"|"web_assistant"|"import"|"automation","inventory_kind": "receipt"|"consumption"|"adjustment"|"return","member_role": "owner"|"admin"|"partner"|"collaborator"|"foreman"|"engineer"|"viewer","member_status": "active"|"revoked","payment_method": "pix"|"cash"|"debit_card"|"credit_card"|"bank_slip"|"bank_transfer"|"check"|"other","po_status": "open"|"partially_received"|"received"|"cancelled","priority_level": "low"|"normal"|"high"|"urgent","project_situation": "planning"|"not_started"|"in_progress"|"finishing","project_status": "planning"|"in_progress"|"paused"|"finishing"|"completed"|"archived"|"cancelled","project_type": "residential_construction"|"residential_renovation"|"commercial_construction"|"commercial_renovation"|"build_to_sell"|"build_to_rent"|"other","quotation_status": "open"|"selected"|"rejected","shopping_status": "pending"|"quoting"|"approved"|"purchased"|"partially_received"|"received"|"cancelled","subscription_status": "trialing"|"active"|"past_due"|"unpaid"|"cancelled"|"expired","task_status": "not_started"|"in_progress"|"blocked"|"done"|"cancelled","workspace_kind": "person"|"family"|"partnership"|"investor"|"small_business"
+            "account_kind": "checking"|"savings"|"cash"|"credit_card"|"other","assistant_channel": "web"|"whatsapp","attendance_status": "present"|"half_day"|"absent","diary_status": "draft"|"published","document_category": "architectural"|"structural"|"electrical"|"plumbing"|"contract"|"permit"|"art_rrt"|"invoice"|"receipt"|"quote"|"proof"|"photo"|"warranty"|"manual"|"video"|"audio"|"other","entry_kind": "expense"|"income"|"contribution"|"refund"|"transfer","entry_source": "app"|"whatsapp"|"web_assistant"|"import"|"automation","inventory_kind": "receipt"|"consumption"|"adjustment"|"return","member_role": "owner"|"admin"|"partner"|"collaborator"|"foreman"|"engineer"|"viewer","member_status": "active"|"revoked","payment_method": "pix"|"cash"|"debit_card"|"credit_card"|"bank_slip"|"bank_transfer"|"check"|"other","pending_action_kind": "expense"|"income"|"contribution"|"payment"|"shopping_item"|"diary"|"task","pending_action_status": "pending"|"confirmed"|"cancelled"|"expired"|"superseded","po_status": "open"|"partially_received"|"received"|"cancelled","priority_level": "low"|"normal"|"high"|"urgent","project_situation": "planning"|"not_started"|"in_progress"|"finishing","project_status": "planning"|"in_progress"|"paused"|"finishing"|"completed"|"archived"|"cancelled","project_type": "residential_construction"|"residential_renovation"|"commercial_construction"|"commercial_renovation"|"build_to_sell"|"build_to_rent"|"other","quotation_status": "open"|"selected"|"rejected","shopping_status": "pending"|"quoting"|"approved"|"purchased"|"partially_received"|"received"|"cancelled","subscription_status": "trialing"|"active"|"past_due"|"unpaid"|"cancelled"|"expired","task_status": "not_started"|"in_progress"|"blocked"|"done"|"cancelled","workspace_kind": "person"|"family"|"partnership"|"investor"|"small_business"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1415,7 +1513,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "account_kind": ["checking", "savings", "cash", "credit_card", "other"],"attendance_status": ["present", "half_day", "absent"],"diary_status": ["draft", "published"],"document_category": ["architectural", "structural", "electrical", "plumbing", "contract", "permit", "art_rrt", "invoice", "receipt", "quote", "proof", "photo", "warranty", "manual", "video", "audio", "other"],"entry_kind": ["expense", "income", "contribution", "refund", "transfer"],"entry_source": ["app", "whatsapp", "web_assistant", "import", "automation"],"inventory_kind": ["receipt", "consumption", "adjustment", "return"],"member_role": ["owner", "admin", "partner", "collaborator", "foreman", "engineer", "viewer"],"member_status": ["active", "revoked"],"payment_method": ["pix", "cash", "debit_card", "credit_card", "bank_slip", "bank_transfer", "check", "other"],"po_status": ["open", "partially_received", "received", "cancelled"],"priority_level": ["low", "normal", "high", "urgent"],"project_situation": ["planning", "not_started", "in_progress", "finishing"],"project_status": ["planning", "in_progress", "paused", "finishing", "completed", "archived", "cancelled"],"project_type": ["residential_construction", "residential_renovation", "commercial_construction", "commercial_renovation", "build_to_sell", "build_to_rent", "other"],"quotation_status": ["open", "selected", "rejected"],"shopping_status": ["pending", "quoting", "approved", "purchased", "partially_received", "received", "cancelled"],"subscription_status": ["trialing", "active", "past_due", "unpaid", "cancelled", "expired"],"task_status": ["not_started", "in_progress", "blocked", "done", "cancelled"],"workspace_kind": ["person", "family", "partnership", "investor", "small_business"]
+            "account_kind": ["checking", "savings", "cash", "credit_card", "other"],"assistant_channel": ["web", "whatsapp"],"attendance_status": ["present", "half_day", "absent"],"diary_status": ["draft", "published"],"document_category": ["architectural", "structural", "electrical", "plumbing", "contract", "permit", "art_rrt", "invoice", "receipt", "quote", "proof", "photo", "warranty", "manual", "video", "audio", "other"],"entry_kind": ["expense", "income", "contribution", "refund", "transfer"],"entry_source": ["app", "whatsapp", "web_assistant", "import", "automation"],"inventory_kind": ["receipt", "consumption", "adjustment", "return"],"member_role": ["owner", "admin", "partner", "collaborator", "foreman", "engineer", "viewer"],"member_status": ["active", "revoked"],"payment_method": ["pix", "cash", "debit_card", "credit_card", "bank_slip", "bank_transfer", "check", "other"],"pending_action_kind": ["expense", "income", "contribution", "payment", "shopping_item", "diary", "task"],"pending_action_status": ["pending", "confirmed", "cancelled", "expired", "superseded"],"po_status": ["open", "partially_received", "received", "cancelled"],"priority_level": ["low", "normal", "high", "urgent"],"project_situation": ["planning", "not_started", "in_progress", "finishing"],"project_status": ["planning", "in_progress", "paused", "finishing", "completed", "archived", "cancelled"],"project_type": ["residential_construction", "residential_renovation", "commercial_construction", "commercial_renovation", "build_to_sell", "build_to_rent", "other"],"quotation_status": ["open", "selected", "rejected"],"shopping_status": ["pending", "quoting", "approved", "purchased", "partially_received", "received", "cancelled"],"subscription_status": ["trialing", "active", "past_due", "unpaid", "cancelled", "expired"],"task_status": ["not_started", "in_progress", "blocked", "done", "cancelled"],"workspace_kind": ["person", "family", "partnership", "investor", "small_business"]
           }
         }
 } as const

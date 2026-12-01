@@ -46,6 +46,9 @@ export function friendlyDbError(err: { message?: string; code?: string } | null 
     diary_already_published: "Este registro já foi publicado.",
     file_not_found: "O arquivo não foi encontrado. Envie novamente.",
     document_deleted: "Este documento já foi excluído.",
+    pending_action_changed: "O conteúdo desta ação mudou. Revise o novo resumo antes de confirmar.",
+    pending_action_closed: "Esta ação já foi confirmada, cancelada ou substituída.",
+    pending_action_immutable: "Esta ação não pode ser alterada.",
     "row-level security": "Você não tem permissão para esta ação.",
     "duplicate key": "Este registro já existe (possível duplicidade).",
   };

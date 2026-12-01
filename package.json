@@ -18,6 +18,7 @@
     "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm test:db && pnpm build"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
     "@hookform/resolvers": "^7.0.10",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",

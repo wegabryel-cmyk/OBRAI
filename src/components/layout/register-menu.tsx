@@ -3,7 +3,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { Banknote, Camera, ClipboardList, MessageCircle, Plus, Receipt, ShoppingCart, PiggyBank, Users } from "lucide-react";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { cn } from "@/lib/utils";
 
 const AVAILABLE = [
   { href: "/financeiro/novo?tipo=expense", label: "Nova despesa", desc: "Material, mão de obra, frete…", icon: Receipt },
@@ -13,11 +12,10 @@ const AVAILABLE = [
   { href: "/escolher-obra?destino=equipe", label: "Presença da equipe", desc: "Marcar dias trabalhados e pagar diárias", icon: Users },
   { href: "/escolher-obra?destino=diario", label: "Registro de obra e fotos", desc: "O que aconteceu hoje, com fotos e vídeos", icon: Camera },
   { href: "/escolher-obra?destino=cronograma", label: "Nova tarefa", desc: "Cronograma, prazos e responsáveis", icon: ClipboardList },
+  { href: "/assistente", label: "Conversar com o assistente", desc: "Registre falando do jeito que você fala", icon: MessageCircle },
 ];
 
-const UPCOMING = [
-  { label: "Conversar com assistente", icon: MessageCircle },
-];
+
 
 export function RegisterMenu({ variant }: { variant: "fab" | "sidebar" }) {
   const [open, setOpen] = useState(false);
@@ -45,14 +43,7 @@ export function RegisterMenu({ variant }: { variant: "fab" | "sidebar" }) {
             </li>
           ))}
         </ul>
-        <p className="mt-5 mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">Chegando nas próximas versões</p>
-        <ul className="grid grid-cols-2 gap-2" aria-label="Recursos em desenvolvimento">
-          {UPCOMING.map((i) => (
-            <li key={i.label} className={cn("flex items-center gap-2 rounded-lg border border-dashed p-3 text-sm text-muted-foreground")}>
-              <i.icon className="size-4" aria-hidden /> {i.label}
-            </li>
-          ))}
-        </ul>
+
       </DialogContent>
     </Dialog>
   );
