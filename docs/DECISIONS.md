@@ -14,3 +14,7 @@
 | D-010 | 2026-12-01 | Convite por link gerado (sem envio de e-mail próprio por enquanto) | Sem SMTP transacional configurado; link é seguro (hash) e de uso único |
 | D-011 | 2026-12-01 | Fila futura em Postgres (`SKIP LOCKED`) + cron autenticado | Evita novo serviço pago; suficiente para o volume inicial |
 | D-012 | 2026-12-01 | Imagens Docker do Supabase local via Docker Hub (`SUPABASE_INTERNAL_IMAGE_REGISTRY=docker.io`) | ghcr.io bloqueado no ambiente de desenvolvimento |
+- **Checkout usa a chave secreta em uma Server Action (exceção documentada):** depois de validar o proprietário com a sessão dele, o servidor grava os ids devolvidos pelo Asaas via `attach_checkout` (somente `service_role`). Assim nenhum cliente consegue associar ids de pagamento de terceiros à própria conta. A ativação continua exclusivamente pelo webhook.
+- **WhatsApp roda como a pessoa vinculada:** o worker abre uma sessão Supabase da pessoa (link mágico gerado no servidor, sem e-mail) para que assistente e comandos usem RLS, em vez de usar a chave secreta com filtros manuais.
+- **Avisos proativos só no app:** WhatsApp exige modelos aprovados e e-mail exige SMTP de produção; ambos aparecem como "em breve".
+- **Superadmin por tabela `platform_admins` + RPCs SECURITY DEFINER** com justificativa obrigatória e auditoria; nenhuma política dá ao superadmin leitura de dados das obras.

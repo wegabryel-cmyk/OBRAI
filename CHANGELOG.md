@@ -4,6 +4,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não publicado]
 ### Adicionado
+- Fase 8: cobrança com adaptador Asaas (assinatura mensal e pagamento único), checkout com preço e cupom calculados no banco, webhook autenticado e idempotente como único caminho de ativação, histórico de cobranças, período de teste, cancelamento no fim do período, expiração diária, créditos de IA extras e painel de superadministrador (métricas, planos, cupons, assinaturas) com auditoria. Não testado contra o Asaas real.
 - Fase 7: motor de avisos no app (vencimentos, entregas, estoque mínimo, tarefas atrasadas, orçamento 90%/estouro, resumos semanal e mensal), lembretes personalizados com repetição e fuso local, preferências (fuso, horário, antecedência, tipos, silenciar), sino com contagem de não lidos e job agendado protegido por CRON_SECRET.
 - Fase 6: WhatsApp (Meta Cloud API) com webhook assinado (HMAC), fila com dedupe por wamid, novas tentativas com espera exponencial e dead letter, vínculo de número por código de 6 dígitos (hash, 10 min, uso único, bloqueio contra força bruta), comandos (minhas obras, obra atual, trocar obra, menu, desconectar, confirmar, cancelar), assistente com confirmação por botões e tela Mais › WhatsApp. Não testado contra a Meta real (sem credenciais).
 - Fase 5: assistente Obraí (Claude) com ferramentas tipadas sob RLS, ações pendentes com confirmação por hash, prazo de 24h, uso único e versões; franquia mensal de IA por plano.

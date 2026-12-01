@@ -17,6 +17,7 @@ const serverSchema = z.object({
   META_APP_SECRET: z.string().optional(),
   ASAAS_API_KEY: z.string().optional(),
   ASAAS_WEBHOOK_TOKEN: z.string().optional(),
+  ASAAS_ENVIRONMENT: z.string().optional().transform((v) => (v === "production" ? "production" : "sandbox")),
   CRON_SECRET: z.string().optional(),
   SENTRY_DSN: z.string().optional(),
   LOG_LEVEL: z.enum(["debug", "info", "warn", "error"]).default("info"),
@@ -31,6 +32,6 @@ export function integrationStatus() {
     whatsapp: Boolean(
       serverEnv.WHATSAPP_ACCESS_TOKEN && serverEnv.WHATSAPP_PHONE_NUMBER_ID && serverEnv.META_APP_SECRET && serverEnv.WHATSAPP_WEBHOOK_VERIFY_TOKEN && serverEnv.SUPABASE_SECRET_KEY,
     ),
-    billing: Boolean(serverEnv.ASAAS_API_KEY && serverEnv.ASAAS_WEBHOOK_TOKEN),
+    billing: Boolean(serverEnv.ASAAS_API_KEY && serverEnv.ASAAS_WEBHOOK_TOKEN && serverEnv.SUPABASE_SECRET_KEY),
   };
 }

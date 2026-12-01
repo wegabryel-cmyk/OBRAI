@@ -23,7 +23,41 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "ai_messages": {
+            "admin_audit_logs": {
+                  Row: {
+                    "action": string,"actor_id": string | null,"created_at": string,"data": Json | null,"id": number,"justification": string,"target_id": string | null,"target_type": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "action": string,"actor_id"?: string | null,"created_at"?: string,"data"?: Json | null,"id"?: never,"justification": string,"target_id"?: string | null,"target_type": string
+                  }
+                  Update: {
+                    "action"?: string,"actor_id"?: string | null,"created_at"?: string,"data"?: Json | null,"id"?: never,"justification"?: string,"target_id"?: string | null,"target_type"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"ai_credit_grants": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"credits": number,"id": string,"month": string,"reason": string | null,"source": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"credits": number,"id"?: string,"month": string,"reason"?: string | null,"source": string,"workspace_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"credits"?: number,"id"?: string,"month"?: string,"reason"?: string | null,"source"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ai_credit_grants_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"ai_messages": {
                   Row: {
                     "channel": Database["public"]['Enums']["assistant_channel"],"content": string,"created_at": string,"id": string,"pending_action_ids": (string)[] | null,"role": string,"user_id": string,"workspace_id": string
                   }
@@ -121,6 +155,52 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"billing_charges": {
+                  Row: {
+                    "amount_cents": number,"billing_type": string,"coupon_code": string | null,"created_at": string,"created_by": string | null,"discount_cents": number,"due_date": string | null,"id": string,"invoice_url": string | null,"kind": string,"paid_at": string | null,"plan_code": string,"provider": string,"provider_customer_id": string | null,"provider_payment_id": string | null,"provider_subscription_id": string | null,"status": string,"updated_at": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount_cents": number,"billing_type": string,"coupon_code"?: string | null,"created_at"?: string,"created_by"?: string | null,"discount_cents"?: number,"due_date"?: string | null,"id"?: string,"invoice_url"?: string | null,"kind": string,"paid_at"?: string | null,"plan_code": string,"provider"?: string,"provider_customer_id"?: string | null,"provider_payment_id"?: string | null,"provider_subscription_id"?: string | null,"status"?: string,"updated_at"?: string,"workspace_id": string
+                  }
+                  Update: {
+                    "amount_cents"?: number,"billing_type"?: string,"coupon_code"?: string | null,"created_at"?: string,"created_by"?: string | null,"discount_cents"?: number,"due_date"?: string | null,"id"?: string,"invoice_url"?: string | null,"kind"?: string,"paid_at"?: string | null,"plan_code"?: string,"provider"?: string,"provider_customer_id"?: string | null,"provider_payment_id"?: string | null,"provider_subscription_id"?: string | null,"status"?: string,"updated_at"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "billing_charges_coupon_code_fkey"
+      columns: ["coupon_code"]
+isOneToOne: false
+      referencedRelation: "coupons"
+      referencedColumns: ["code"]
+    },{
+      foreignKeyName: "billing_charges_plan_code_fkey"
+      columns: ["plan_code"]
+isOneToOne: false
+      referencedRelation: "plans"
+      referencedColumns: ["code"]
+    },{
+      foreignKeyName: "billing_charges_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"billing_events": {
+                  Row: {
+                    "charge_id": string | null,"event_id": string,"event_type": string,"id": string,"payment_id": string | null,"provider": string,"received_at": string,"result": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "charge_id"?: string | null,"event_id": string,"event_type": string,"id"?: string,"payment_id"?: string | null,"provider"?: string,"received_at"?: string,"result"?: string | null
+                  }
+                  Update: {
+                    "charge_id"?: string | null,"event_id"?: string,"event_type"?: string,"id"?: string,"payment_id"?: string | null,"provider"?: string,"received_at"?: string,"result"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"budget_revisions": {
                   Row: {
                     "approved_by": string,"budget_cents": number,"contingency_cents": number,"created_at": string,"id": string,"project_id": string,"reason": string,"stages": NonNullable<Json>,"version": number,"workspace_id": string
@@ -146,6 +226,20 @@ isOneToOne: false
       referencedRelation: "v_project_finance"
       referencedColumns: ["project_id","workspace_id"]
     }
+                  ]
+                },"coupons": {
+                  Row: {
+                    "active": boolean,"amount_off_cents": number | null,"code": string,"created_at": string,"description": string | null,"max_redemptions": number | null,"percent_off": number | null,"plan_codes": (string)[] | null,"redemptions": number,"valid_until": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active"?: boolean,"amount_off_cents"?: number | null,"code": string,"created_at"?: string,"description"?: string | null,"max_redemptions"?: number | null,"percent_off"?: number | null,"plan_codes"?: (string)[] | null,"redemptions"?: number,"valid_until"?: string | null
+                  }
+                  Update: {
+                    "active"?: boolean,"amount_off_cents"?: number | null,"code"?: string,"created_at"?: string,"description"?: string | null,"max_redemptions"?: number | null,"percent_off"?: number | null,"plan_codes"?: (string)[] | null,"redemptions"?: number,"valid_until"?: string | null
+                  }
+                  Relationships: [
+                    
                   ]
                 },"diary_entries": {
                   Row: {
@@ -601,14 +695,28 @@ isOneToOne: false
                   ]
                 },"plans": {
                   Row: {
-                    "billing_interval": string,"code": string,"created_at": string,"duration_months": number | null,"features": (string)[],"is_active": boolean,"is_public": boolean,"limits": NonNullable<Json>,"name": string,"price_cents": number,"sort_order": number
+                    "billing_interval": string,"code": string,"created_at": string,"duration_months": number | null,"features": (string)[],"is_active": boolean,"is_public": boolean,"limits": NonNullable<Json>,"name": string,"price_cents": number,"sort_order": number,"trial_days": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "billing_interval": string,"code": string,"created_at"?: string,"duration_months"?: number | null,"features"?: (string)[],"is_active"?: boolean,"is_public"?: boolean,"limits": NonNullable<Json>,"name": string,"price_cents": number,"sort_order"?: number
+                    "billing_interval": string,"code": string,"created_at"?: string,"duration_months"?: number | null,"features"?: (string)[],"is_active"?: boolean,"is_public"?: boolean,"limits": NonNullable<Json>,"name": string,"price_cents": number,"sort_order"?: number,"trial_days"?: number
                   }
                   Update: {
-                    "billing_interval"?: string,"code"?: string,"created_at"?: string,"duration_months"?: number | null,"features"?: (string)[],"is_active"?: boolean,"is_public"?: boolean,"limits"?: NonNullable<Json>,"name"?: string,"price_cents"?: number,"sort_order"?: number
+                    "billing_interval"?: string,"code"?: string,"created_at"?: string,"duration_months"?: number | null,"features"?: (string)[],"is_active"?: boolean,"is_public"?: boolean,"limits"?: NonNullable<Json>,"name"?: string,"price_cents"?: number,"sort_order"?: number,"trial_days"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"platform_admins": {
+                  Row: {
+                    "created_at": string,"role": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"role"?: string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"role"?: string,"user_id"?: string
                   }
                   Relationships: [
                     
@@ -941,17 +1049,23 @@ isOneToOne: false
                   ]
                 },"subscriptions": {
                   Row: {
-                    "cancel_at_period_end": boolean,"created_at": string,"current_period_end": string | null,"id": string,"plan_code": string,"provider": string | null,"provider_customer_id": string | null,"provider_subscription_id": string | null,"status": Database["public"]['Enums']["subscription_status"],"trial_ends_at": string | null,"updated_at": string,"workspace_id": string
+                    "cancel_at_period_end": boolean,"created_at": string,"current_period_end": string | null,"id": string,"pending_plan_code": string | null,"plan_code": string,"provider": string | null,"provider_customer_id": string | null,"provider_subscription_id": string | null,"status": Database["public"]['Enums']["subscription_status"],"trial_ends_at": string | null,"trial_used": boolean,"updated_at": string,"workspace_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "cancel_at_period_end"?: boolean,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"plan_code": string,"provider"?: string | null,"provider_customer_id"?: string | null,"provider_subscription_id"?: string | null,"status"?: Database["public"]['Enums']["subscription_status"],"trial_ends_at"?: string | null,"updated_at"?: string,"workspace_id": string
+                    "cancel_at_period_end"?: boolean,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"pending_plan_code"?: string | null,"plan_code": string,"provider"?: string | null,"provider_customer_id"?: string | null,"provider_subscription_id"?: string | null,"status"?: Database["public"]['Enums']["subscription_status"],"trial_ends_at"?: string | null,"trial_used"?: boolean,"updated_at"?: string,"workspace_id": string
                   }
                   Update: {
-                    "cancel_at_period_end"?: boolean,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"plan_code"?: string,"provider"?: string | null,"provider_customer_id"?: string | null,"provider_subscription_id"?: string | null,"status"?: Database["public"]['Enums']["subscription_status"],"trial_ends_at"?: string | null,"updated_at"?: string,"workspace_id"?: string
+                    "cancel_at_period_end"?: boolean,"created_at"?: string,"current_period_end"?: string | null,"id"?: string,"pending_plan_code"?: string | null,"plan_code"?: string,"provider"?: string | null,"provider_customer_id"?: string | null,"provider_subscription_id"?: string | null,"status"?: Database["public"]['Enums']["subscription_status"],"trial_ends_at"?: string | null,"trial_used"?: boolean,"updated_at"?: string,"workspace_id"?: string
                   }
                   Relationships: [
                     {
+      foreignKeyName: "subscriptions_pending_plan_code_fkey"
+      columns: ["pending_plan_code"]
+isOneToOne: false
+      referencedRelation: "plans"
+      referencedColumns: ["code"]
+    },{
       foreignKeyName: "subscriptions_plan_code_fkey"
       columns: ["plan_code"]
 isOneToOne: false
@@ -1514,6 +1628,32 @@ isOneToOne: false
             "accept_workspace_invite":
 { Args: { "p_token": string }; Returns: string
                            },
+"admin_grant_ai_credits":
+{ Args: { "p_credits": number,"p_justification": string,"p_workspace": string }; Returns: undefined
+                           },
+"admin_list_subscriptions":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "ai_credits_month": number,"cancel_at_period_end": boolean,"current_period_end": string,"members": number,"owner_email": string,"plan_code": string,"projects": number,"status": Database["public"]['Enums']["subscription_status"],"workspace_id": string,"workspace_name": string
+            }[]
+                           },
+"admin_metrics":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"admin_update_plan":
+{ Args: { "p_code": string,"p_is_active": boolean,"p_justification": string,"p_limits": Json,"p_price_cents": number,"p_trial_days": number }; Returns: undefined
+                           },
+"admin_upsert_coupon":
+{ Args: { "p_active": boolean,"p_amount_cents": number,"p_code": string,"p_description": string,"p_justification": string,"p_max": number,"p_percent": number,"p_plans": (string)[],"p_valid_until": string }; Returns: undefined
+                           },
+"am_i_platform_admin":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"apply_billing_event":
+{ Args: { "p_event": string,"p_event_id": string,"p_payment": Json }; Returns: string
+                           },
+"attach_checkout":
+{ Args: { "p_charge": string,"p_customer": string,"p_invoice_url": string,"p_payment": string,"p_subscription": string }; Returns: undefined
+                           },
 "check_rate_limit":
 { Args: { "p_bucket": string,"p_max": number,"p_window_seconds": number }; Returns: boolean
                            },
@@ -1581,6 +1721,9 @@ isOneToOne: false
 "create_workspace":
 { Args: { "p_kind"?: Database["public"]['Enums']["workspace_kind"],"p_name": string }; Returns: string
                            },
+"expire_subscriptions":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "find_possible_duplicates":
 { Args: { "p_amount_cents": number,"p_date": string,"p_project": string,"p_workspace": string }; Returns: {
               "amount_cents": number,"competence_date": string,"description": string,"id": string
@@ -1607,6 +1750,29 @@ isOneToOne: false
 "record_entry":
 { Args: { "p": Json }; Returns: (string)[]
                            },
+"request_subscription_cancel":
+{ Args: { "p_workspace": string }; Returns: {
+              "cancel_at_period_end": boolean,
+"created_at": string,
+"current_period_end": string | null,
+"id": string,
+"pending_plan_code": string | null,
+"plan_code": string,
+"provider": string | null,
+"provider_customer_id": string | null,
+"provider_subscription_id": string | null,
+"status": Database["public"]['Enums']["subscription_status"],
+"trial_ends_at": string | null,
+"trial_used": boolean,
+"updated_at": string,
+"workspace_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "subscriptions"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "requeue_stale_whatsapp_jobs":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
@@ -1624,6 +1790,37 @@ isOneToOne: false
                            },
 "set_material_minimum":
 { Args: { "p_material": string,"p_min": number }; Returns: undefined
+                           },
+"start_checkout":
+{ Args: { "p_billing_type": string,"p_coupon"?: string,"p_plan": string,"p_workspace": string }; Returns: {
+              "amount_cents": number,
+"billing_type": string,
+"coupon_code": string | null,
+"created_at": string,
+"created_by": string | null,
+"discount_cents": number,
+"due_date": string | null,
+"id": string,
+"invoice_url": string | null,
+"kind": string,
+"paid_at": string | null,
+"plan_code": string,
+"provider": string,
+"provider_customer_id": string | null,
+"provider_payment_id": string | null,
+"provider_subscription_id": string | null,
+"status": string,
+"updated_at": string,
+"workspace_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "billing_charges"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"start_trial":
+{ Args: { "p_plan": string,"p_workspace": string }; Returns: undefined
                            },
 "transfer_stage_budget":
 { Args: { "p_amount_cents": number,"p_from_stage": string,"p_project": string,"p_reason": string,"p_to_stage": string }; Returns: number
