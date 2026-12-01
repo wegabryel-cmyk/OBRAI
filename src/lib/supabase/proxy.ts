@@ -13,6 +13,7 @@ const PUBLIC_PREFIXES = [
   "/offline",
   "/api/webhooks",
   "/api/health",
+  "/api/jobs", // protegidas por CRON_SECRET
 ];
 
 function isPublic(pathname: string) {

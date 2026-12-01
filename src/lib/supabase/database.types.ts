@@ -965,6 +965,100 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"whatsapp_inbound": {
+                  Row: {
+                    "attempts": number,"body": NonNullable<Json>,"id": string,"last_error": string | null,"message_type": string,"next_attempt_at": string,"phone": string,"processed_at": string | null,"received_at": string,"status": Database["public"]['Enums']["job_status"],"wamid": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "attempts"?: number,"body"?: NonNullable<Json>,"id"?: string,"last_error"?: string | null,"message_type": string,"next_attempt_at"?: string,"phone": string,"processed_at"?: string | null,"received_at"?: string,"status"?: Database["public"]['Enums']["job_status"],"wamid": string
+                  }
+                  Update: {
+                    "attempts"?: number,"body"?: NonNullable<Json>,"id"?: string,"last_error"?: string | null,"message_type"?: string,"next_attempt_at"?: string,"phone"?: string,"processed_at"?: string | null,"received_at"?: string,"status"?: Database["public"]['Enums']["job_status"],"wamid"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"whatsapp_link_attempts": {
+                  Row: {
+                    "created_at": string,"id": number,"phone": string,"success": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: never,"phone": string,"success": boolean
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: never,"phone"?: string,"success"?: boolean
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"whatsapp_link_codes": {
+                  Row: {
+                    "code_hash": string,"created_at": string,"expires_at": string,"id": string,"used_at": string | null,"user_id": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code_hash": string,"created_at"?: string,"expires_at"?: string,"id"?: string,"used_at"?: string | null,"user_id": string,"workspace_id": string
+                  }
+                  Update: {
+                    "code_hash"?: string,"created_at"?: string,"expires_at"?: string,"id"?: string,"used_at"?: string | null,"user_id"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "whatsapp_link_codes_workspace_id_user_id_fkey"
+      columns: ["workspace_id","user_id"]
+isOneToOne: false
+      referencedRelation: "workspace_members"
+      referencedColumns: ["workspace_id","user_id"]
+    }
+                  ]
+                },"whatsapp_links": {
+                  Row: {
+                    "active_project_id": string | null,"created_at": string,"id": string,"last_message_at": string | null,"phone": string,"user_id": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "active_project_id"?: string | null,"created_at"?: string,"id"?: string,"last_message_at"?: string | null,"phone": string,"user_id": string,"workspace_id": string
+                  }
+                  Update: {
+                    "active_project_id"?: string | null,"created_at"?: string,"id"?: string,"last_message_at"?: string | null,"phone"?: string,"user_id"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "whatsapp_links_active_project_id_workspace_id_fkey"
+      columns: ["active_project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "projects"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "whatsapp_links_active_project_id_workspace_id_fkey"
+      columns: ["active_project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "v_project_finance"
+      referencedColumns: ["project_id","workspace_id"]
+    },{
+      foreignKeyName: "whatsapp_links_workspace_id_user_id_fkey"
+      columns: ["workspace_id","user_id"]
+isOneToOne: false
+      referencedRelation: "workspace_members"
+      referencedColumns: ["workspace_id","user_id"]
+    }
+                  ]
+                },"whatsapp_outbound": {
+                  Row: {
+                    "attempts": number,"created_at": string,"id": string,"last_error": string | null,"next_attempt_at": string,"payload": NonNullable<Json>,"phone": string,"provider_message_id": string | null,"reply_to": string | null,"sent_at": string | null,"status": Database["public"]['Enums']["job_status"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "attempts"?: number,"created_at"?: string,"id"?: string,"last_error"?: string | null,"next_attempt_at"?: string,"payload": NonNullable<Json>,"phone": string,"provider_message_id"?: string | null,"reply_to"?: string | null,"sent_at"?: string | null,"status"?: Database["public"]['Enums']["job_status"]
+                  }
+                  Update: {
+                    "attempts"?: number,"created_at"?: string,"id"?: string,"last_error"?: string | null,"next_attempt_at"?: string,"payload"?: NonNullable<Json>,"phone"?: string,"provider_message_id"?: string | null,"reply_to"?: string | null,"sent_at"?: string | null,"status"?: Database["public"]['Enums']["job_status"]
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"worker_attendance": {
                   Row: {
                     "created_at": string,"created_by": string,"id": string,"notes": string | null,"payment_entry_id": string | null,"project_id": string,"status": Database["public"]['Enums']["attendance_status"],"work_date": string,"worker_id": string,"workspace_id": string
@@ -1339,6 +1433,46 @@ isOneToOne: false
 "check_rate_limit":
 { Args: { "p_bucket": string,"p_max": number,"p_window_seconds": number }; Returns: boolean
                            },
+"claim_whatsapp_inbound":
+{ Args: { "p_limit"?: number }; Returns: {
+              "attempts": number,
+"body": NonNullable<Json>,
+"id": string,
+"last_error": string | null,
+"message_type": string,
+"next_attempt_at": string,
+"phone": string,
+"processed_at": string | null,
+"received_at": string,
+"status": Database["public"]['Enums']["job_status"],
+"wamid": string
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "whatsapp_inbound"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
+"claim_whatsapp_outbound":
+{ Args: { "p_limit"?: number }; Returns: {
+              "attempts": number,
+"created_at": string,
+"id": string,
+"last_error": string | null,
+"next_attempt_at": string,
+"payload": NonNullable<Json>,
+"phone": string,
+"provider_message_id": string | null,
+"reply_to": string | null,
+"sent_at": string | null,
+"status": Database["public"]['Enums']["job_status"]
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "whatsapp_outbound"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
 "complete_onboarding":
 { Args: { "p": Json }; Returns: Json
                            },
@@ -1348,8 +1482,14 @@ isOneToOne: false
 "consume_ai_credit":
 { Args: { "p_workspace": string }; Returns: boolean
                            },
+"consume_whatsapp_link_code":
+{ Args: { "p_code": string,"p_phone": string }; Returns: string
+                           },
 "create_purchase_order":
 { Args: { "p_billing": Json,"p_expected_delivery": string,"p_quotation": string }; Returns: string
+                           },
+"create_whatsapp_link_code":
+{ Args: { "p_workspace": string }; Returns: string
                            },
 "create_workspace":
 { Args: { "p_kind"?: Database["public"]['Enums']["workspace_kind"],"p_name": string }; Returns: string
@@ -1359,8 +1499,14 @@ isOneToOne: false
               "amount_cents": number,"competence_date": string,"description": string,"id": string
             }[]
                            },
+"finish_whatsapp_job":
+{ Args: { "p_error"?: string,"p_id": string,"p_ok": boolean,"p_provider_id"?: string,"p_table": string }; Returns: undefined
+                           },
 "pay_worker_attendance":
 { Args: { "p_account": string,"p_amount_cents": number,"p_attendance_ids": (string)[],"p_method": string,"p_notes": string,"p_paid": boolean,"p_paid_on": string,"p_project": string,"p_worker": string }; Returns: string
+                           },
+"purge_whatsapp_history":
+{ Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "receive_purchase_order":
 { Args: { "p_divergence": string,"p_items": Json,"p_notes": string,"p_po": string,"p_received_on": string }; Returns: string
@@ -1370,6 +1516,9 @@ isOneToOne: false
                            },
 "record_entry":
 { Args: { "p": Json }; Returns: (string)[]
+                           },
+"requeue_stale_whatsapp_jobs":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "reset_schedule_baseline":
 { Args: { "p_project": string,"p_reason": string }; Returns: number
@@ -1393,7 +1542,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "account_kind": "checking"|"savings"|"cash"|"credit_card"|"other","assistant_channel": "web"|"whatsapp","attendance_status": "present"|"half_day"|"absent","diary_status": "draft"|"published","document_category": "architectural"|"structural"|"electrical"|"plumbing"|"contract"|"permit"|"art_rrt"|"invoice"|"receipt"|"quote"|"proof"|"photo"|"warranty"|"manual"|"video"|"audio"|"other","entry_kind": "expense"|"income"|"contribution"|"refund"|"transfer","entry_source": "app"|"whatsapp"|"web_assistant"|"import"|"automation","inventory_kind": "receipt"|"consumption"|"adjustment"|"return","member_role": "owner"|"admin"|"partner"|"collaborator"|"foreman"|"engineer"|"viewer","member_status": "active"|"revoked","payment_method": "pix"|"cash"|"debit_card"|"credit_card"|"bank_slip"|"bank_transfer"|"check"|"other","pending_action_kind": "expense"|"income"|"contribution"|"payment"|"shopping_item"|"diary"|"task","pending_action_status": "pending"|"confirmed"|"cancelled"|"expired"|"superseded","po_status": "open"|"partially_received"|"received"|"cancelled","priority_level": "low"|"normal"|"high"|"urgent","project_situation": "planning"|"not_started"|"in_progress"|"finishing","project_status": "planning"|"in_progress"|"paused"|"finishing"|"completed"|"archived"|"cancelled","project_type": "residential_construction"|"residential_renovation"|"commercial_construction"|"commercial_renovation"|"build_to_sell"|"build_to_rent"|"other","quotation_status": "open"|"selected"|"rejected","shopping_status": "pending"|"quoting"|"approved"|"purchased"|"partially_received"|"received"|"cancelled","subscription_status": "trialing"|"active"|"past_due"|"unpaid"|"cancelled"|"expired","task_status": "not_started"|"in_progress"|"blocked"|"done"|"cancelled","workspace_kind": "person"|"family"|"partnership"|"investor"|"small_business"
+            "account_kind": "checking"|"savings"|"cash"|"credit_card"|"other","assistant_channel": "web"|"whatsapp","attendance_status": "present"|"half_day"|"absent","diary_status": "draft"|"published","document_category": "architectural"|"structural"|"electrical"|"plumbing"|"contract"|"permit"|"art_rrt"|"invoice"|"receipt"|"quote"|"proof"|"photo"|"warranty"|"manual"|"video"|"audio"|"other","entry_kind": "expense"|"income"|"contribution"|"refund"|"transfer","entry_source": "app"|"whatsapp"|"web_assistant"|"import"|"automation","inventory_kind": "receipt"|"consumption"|"adjustment"|"return","job_status": "queued"|"processing"|"done"|"failed"|"dead","member_role": "owner"|"admin"|"partner"|"collaborator"|"foreman"|"engineer"|"viewer","member_status": "active"|"revoked","payment_method": "pix"|"cash"|"debit_card"|"credit_card"|"bank_slip"|"bank_transfer"|"check"|"other","pending_action_kind": "expense"|"income"|"contribution"|"payment"|"shopping_item"|"diary"|"task","pending_action_status": "pending"|"confirmed"|"cancelled"|"expired"|"superseded","po_status": "open"|"partially_received"|"received"|"cancelled","priority_level": "low"|"normal"|"high"|"urgent","project_situation": "planning"|"not_started"|"in_progress"|"finishing","project_status": "planning"|"in_progress"|"paused"|"finishing"|"completed"|"archived"|"cancelled","project_type": "residential_construction"|"residential_renovation"|"commercial_construction"|"commercial_renovation"|"build_to_sell"|"build_to_rent"|"other","quotation_status": "open"|"selected"|"rejected","shopping_status": "pending"|"quoting"|"approved"|"purchased"|"partially_received"|"received"|"cancelled","subscription_status": "trialing"|"active"|"past_due"|"unpaid"|"cancelled"|"expired","task_status": "not_started"|"in_progress"|"blocked"|"done"|"cancelled","workspace_kind": "person"|"family"|"partnership"|"investor"|"small_business"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1513,7 +1662,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "account_kind": ["checking", "savings", "cash", "credit_card", "other"],"assistant_channel": ["web", "whatsapp"],"attendance_status": ["present", "half_day", "absent"],"diary_status": ["draft", "published"],"document_category": ["architectural", "structural", "electrical", "plumbing", "contract", "permit", "art_rrt", "invoice", "receipt", "quote", "proof", "photo", "warranty", "manual", "video", "audio", "other"],"entry_kind": ["expense", "income", "contribution", "refund", "transfer"],"entry_source": ["app", "whatsapp", "web_assistant", "import", "automation"],"inventory_kind": ["receipt", "consumption", "adjustment", "return"],"member_role": ["owner", "admin", "partner", "collaborator", "foreman", "engineer", "viewer"],"member_status": ["active", "revoked"],"payment_method": ["pix", "cash", "debit_card", "credit_card", "bank_slip", "bank_transfer", "check", "other"],"pending_action_kind": ["expense", "income", "contribution", "payment", "shopping_item", "diary", "task"],"pending_action_status": ["pending", "confirmed", "cancelled", "expired", "superseded"],"po_status": ["open", "partially_received", "received", "cancelled"],"priority_level": ["low", "normal", "high", "urgent"],"project_situation": ["planning", "not_started", "in_progress", "finishing"],"project_status": ["planning", "in_progress", "paused", "finishing", "completed", "archived", "cancelled"],"project_type": ["residential_construction", "residential_renovation", "commercial_construction", "commercial_renovation", "build_to_sell", "build_to_rent", "other"],"quotation_status": ["open", "selected", "rejected"],"shopping_status": ["pending", "quoting", "approved", "purchased", "partially_received", "received", "cancelled"],"subscription_status": ["trialing", "active", "past_due", "unpaid", "cancelled", "expired"],"task_status": ["not_started", "in_progress", "blocked", "done", "cancelled"],"workspace_kind": ["person", "family", "partnership", "investor", "small_business"]
+            "account_kind": ["checking", "savings", "cash", "credit_card", "other"],"assistant_channel": ["web", "whatsapp"],"attendance_status": ["present", "half_day", "absent"],"diary_status": ["draft", "published"],"document_category": ["architectural", "structural", "electrical", "plumbing", "contract", "permit", "art_rrt", "invoice", "receipt", "quote", "proof", "photo", "warranty", "manual", "video", "audio", "other"],"entry_kind": ["expense", "income", "contribution", "refund", "transfer"],"entry_source": ["app", "whatsapp", "web_assistant", "import", "automation"],"inventory_kind": ["receipt", "consumption", "adjustment", "return"],"job_status": ["queued", "processing", "done", "failed", "dead"],"member_role": ["owner", "admin", "partner", "collaborator", "foreman", "engineer", "viewer"],"member_status": ["active", "revoked"],"payment_method": ["pix", "cash", "debit_card", "credit_card", "bank_slip", "bank_transfer", "check", "other"],"pending_action_kind": ["expense", "income", "contribution", "payment", "shopping_item", "diary", "task"],"pending_action_status": ["pending", "confirmed", "cancelled", "expired", "superseded"],"po_status": ["open", "partially_received", "received", "cancelled"],"priority_level": ["low", "normal", "high", "urgent"],"project_situation": ["planning", "not_started", "in_progress", "finishing"],"project_status": ["planning", "in_progress", "paused", "finishing", "completed", "archived", "cancelled"],"project_type": ["residential_construction", "residential_renovation", "commercial_construction", "commercial_renovation", "build_to_sell", "build_to_rent", "other"],"quotation_status": ["open", "selected", "rejected"],"shopping_status": ["pending", "quoting", "approved", "purchased", "partially_received", "received", "cancelled"],"subscription_status": ["trialing", "active", "past_due", "unpaid", "cancelled", "expired"],"task_status": ["not_started", "in_progress", "blocked", "done", "cancelled"],"workspace_kind": ["person", "family", "partnership", "investor", "small_business"]
           }
         }
 } as const

@@ -1,39 +1,10 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { randomUUID } from "node:crypto";
-import { execSync } from "node:child_process";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { runTool, type ToolContext } from "@/domains/assistant/tools";
 import { addMember, onboard, pool, setPlan } from "./helpers";
+import { signedClient } from "./supabase-clients";
 
-/**
- * Ferramentas do assistente executadas como um usuário real (cliente Supabase autenticado, RLS aplicado).
- * Usa o Supabase local. As chaves vêm do ambiente ou de `supabase status -o env` (nunca fixadas no código).
- */
-const URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "http://127.0.0.1:54321";
-const local = localKeys();
-const ANON = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? local.PUBLISHABLE_KEY;
-const SECRET = process.env.SUPABASE_SECRET_KEY ?? local.SECRET_KEY;
-
-function localKeys(): Record<string, string> {
-  if (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY && process.env.SUPABASE_SECRET_KEY) return {};
-  const out = execSync("npx supabase status -o env", { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
-  return Object.fromEntries(
-    out.split("\n").filter((l) => l.includes("=")).map((l) => {
-      const i = l.indexOf("=");
-      return [l.slice(0, i), l.slice(i + 1).replace(/^"|"$/g, "")];
-    }),
-  );
-}
-
-async function signedClient(label: string) {
-  const admin = createClient(URL, SECRET, { auth: { persistSession: false } });
-  const email = `${label}-${randomUUID().slice(0, 8)}@teste.obrai.local`;
-  const { data, error } = await admin.auth.admin.createUser({ email, password: "Senha1234", email_confirm: true, user_metadata: { full_name: label } });
-  if (error) throw error;
-  const client = createClient(URL, ANON, { auth: { persistSession: false } });
-  await client.auth.signInWithPassword({ email, password: "Senha1234" });
-  return { client, user: { id: data.user.id, email } };
-}
+/** Ferramentas do assistente executadas como um usuário real (cliente Supabase autenticado, RLS aplicado). */
 
 let owner: Awaited<ReturnType<typeof signedClient>>;
 let viewer: Awaited<ReturnType<typeof signedClient>>;

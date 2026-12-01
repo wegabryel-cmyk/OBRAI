@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronRight, CreditCard, HardHat, KeyRound, Landmark, LogOut, ShieldCheck, Truck, User, Users } from "lucide-react";
+import { ChevronRight, CreditCard, HardHat, KeyRound, Landmark, LogOut, MessageCircle, ShieldCheck, Truck, User, Users } from "lucide-react";
 import { requireWorkspace } from "@/lib/auth/dal";
 import { ROLE_LABELS } from "@/domains/access/roles";
 import { signOutAction } from "@/domains/auth/actions";
@@ -19,6 +19,7 @@ export default async function MorePage() {
     { href: "/fornecedores", label: "Fornecedores", icon: Truck },
     { href: "/mao-de-obra", label: "Mão de obra (trabalhadores e diárias)", icon: HardHat },
     { href: "/mais/equipe", label: "Pessoas e permissões", icon: Users },
+    { href: "/mais/whatsapp", label: "WhatsApp", icon: MessageCircle },
     { href: "/mais/plano", label: "Plano e limites", icon: CreditCard },
     { href: "/mais/seguranca", label: "Segurança e acesso", icon: KeyRound },
     { href: "/mais/privacidade", label: "Privacidade e meus dados (LGPD)", icon: ShieldCheck },

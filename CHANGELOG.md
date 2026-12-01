@@ -2,6 +2,14 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [Não publicado]
+### Adicionado
+- Fase 6: WhatsApp (Meta Cloud API) com webhook assinado (HMAC), fila com dedupe por wamid, novas tentativas com espera exponencial e dead letter, vínculo de número por código de 6 dígitos (hash, 10 min, uso único, bloqueio contra força bruta), comandos (minhas obras, obra atual, trocar obra, menu, desconectar, confirmar, cancelar), assistente com confirmação por botões e tela Mais › WhatsApp. Não testado contra a Meta real (sem credenciais).
+- Fase 5: assistente Obraí (Claude) com ferramentas tipadas sob RLS, ações pendentes com confirmação por hash, prazo de 24h, uso único e versões; franquia mensal de IA por plano.
+- Fase 4: cronograma (lista, quadro, calendário, linha do tempo, linha de base), diário de obra com fotos/vídeos/áudios e relatório, central de documentos com limite de armazenamento.
+- Fase 3: lista de compras, cotações, pedidos de compra, recebimento, estoque, fornecedores, trabalhadores, presença e pagamento de diárias.
+- Fase 2 (conclusão): categorias, contas e transferências, comprovantes, importação CSV com pré-visualização, relatório financeiro imprimível, limite de requisições persistente.
+
 ## [0.1.0] — 2026-12-01
 ### Adicionado
 - Fase 0: projeto Next.js 16 + TypeScript strict + Tailwind 4, design tokens, componentes base, PWA, logger estruturado, cabeçalhos de segurança, Supabase local, Vitest e Playwright.
