@@ -31,13 +31,15 @@ export function ActionForm({
   submitClassName?: string;
   submitVariant?: ButtonProps["variant"];
 }) {
-  const [state, formAction] = useActionState(action, null);
+  // o aviso é disparado aqui (e não num efeito) porque o formulário pode sumir da tela após salvar
+  const [state, formAction] = useActionState(async (prev: ActionResult<unknown> | null, form: FormData) => {
+    const r = await action(prev, form);
+    if (r?.ok) toast.success(r.message ?? "Salvo.");
+    return r;
+  }, null);
   const ref = useRef<HTMLFormElement>(null);
   useEffect(() => {
-    if (state?.ok) {
-      toast.success(state.message ?? "Salvo.");
-      if (resetOnSuccess) ref.current?.reset();
-    }
+    if (state?.ok && resetOnSuccess) ref.current?.reset();
   }, [state, resetOnSuccess]);
   const fieldErrors = state && !state.ok && state.fieldErrors ? Object.values(state.fieldErrors).flat().filter(Boolean) : [];
   return (

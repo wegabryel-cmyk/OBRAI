@@ -65,7 +65,7 @@ export default async function StockPage(props: PageProps<"/obras/[id]/estoque">)
             <Card>
               <CardHeader><CardTitle>Registrar uso, devolução ou ajuste</CardTitle></CardHeader>
               <CardContent>
-                <ActionForm action={recordStockMovementAction} submitLabel="Registrar" className="grid gap-3 sm:grid-cols-3 sm:items-end">
+                <ActionForm action={recordStockMovementAction} submitLabel="Registrar movimentação" className="grid gap-3 sm:grid-cols-3 sm:items-end">
                   <input type="hidden" name="project_id" value={id} />
                   <Field label="Material" htmlFor="mv-mat">
                     <NativeSelect id="mv-mat" name="material_id" required defaultValue="">

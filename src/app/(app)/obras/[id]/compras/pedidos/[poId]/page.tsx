@@ -23,6 +23,7 @@ export const metadata: Metadata = { title: "Pedido de compra" };
 
 export default async function PurchaseOrderPage(props: PageProps<"/obras/[id]/compras/pedidos/[poId]">) {
   const { id, poId } = await props.params;
+  const sp = await props.searchParams;
   if (!/^[0-9a-f-]{36}$/.test(poId)) notFound();
   const { ctx, supabase, project: p } = await requireProject(id);
   const { data: po } = await supabase.from("purchase_orders").select("*").eq("id", poId).eq("project_id", id).maybeSingle();
@@ -45,6 +46,12 @@ export default async function PurchaseOrderPage(props: PageProps<"/obras/[id]/co
       <div className="print:hidden">
         <PageHeader title={`Pedido #${po.number}`} back={{ href: `/obras/${id}/compras`, label: "Compras" }} actions={<PrintButton label="Imprimir pedido" />} />
       </div>
+
+      {typeof sp.novo === "string" && (
+        <p role="status" className="rounded-lg bg-primary-soft p-3 text-sm text-primary-soft-foreground print:hidden">
+          {sp.novo === "none" ? "Pedido criado." : sp.novo === "paid" ? "Pedido criado e pagamento registrado no financeiro." : "Pedido criado e conta a pagar registrada no financeiro."}
+        </p>
+      )}
 
       <article className="space-y-4 rounded-lg border bg-surface p-5 print:border-0 print:p-0">
         <header className="flex flex-wrap justify-between gap-3 border-b pb-3">

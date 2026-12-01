@@ -30,7 +30,7 @@ export async function createDiaryEntryAction(_: Prev, form: FormData): Promise<A
       occurrences: d.occurrences || null,
       unforeseen: d.unforeseen || null,
       notes: d.notes || null,
-      workers_present: d.workers_present === "" || d.workers_present === undefined ? null : d.workers_present,
+      workers_present: d.workers_present ?? null,
       status: d.status,
       source: "app",
       created_by: ctx.user.id,

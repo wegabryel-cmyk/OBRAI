@@ -1,6 +1,7 @@
 "use server";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { requireWorkspace } from "@/lib/auth/dal";
 import { can } from "@/domains/access/roles";
@@ -89,7 +90,7 @@ const quotationSchema = z.object({
   supplier_name: z.string().trim().min(2, "Informe o fornecedor.").max(120),
   freight: money.optional().or(z.literal("")),
   discount: money.optional().or(z.literal("")),
-  delivery_days: z.coerce.number().int().min(0).max(365).optional().or(z.literal("")),
+  delivery_days: z.preprocess((v) => (v === "" || v === null ? undefined : v), z.coerce.number().int().min(0).max(365).optional()),
   payment_terms: z.string().trim().max(120).optional(),
   valid_until: dateOpt,
   notes: z.string().trim().max(1000).optional(),
@@ -131,7 +132,7 @@ export async function createQuotationAction(_: Prev, form: FormData): Promise<Ac
         supplier_id: supplierId!,
         freight_cents: d.freight ? parseBRL(d.freight)! : 0,
         discount_cents: d.discount ? parseBRL(d.discount)! : 0,
-        delivery_days: d.delivery_days === "" || d.delivery_days === undefined ? null : d.delivery_days,
+        delivery_days: d.delivery_days ?? null,
         payment_terms: d.payment_terms || null,
         valid_until: d.valid_until || null,
         notes: d.notes || null,
@@ -180,7 +181,7 @@ const poSchema = z.object({
   account_id: uuid.optional().or(z.literal("")),
 });
 
-export async function createPurchaseOrderAction(_: Prev, form: FormData): Promise<ActionResult<{ id: string }>> {
+export async function createPurchaseOrderAction(_: Prev, form: FormData): Promise<ActionResult> {
   const { denied } = await guard();
   if (denied) return denied;
   const parsed = poSchema.safeParse(Object.fromEntries(form));
@@ -200,7 +201,8 @@ export async function createPurchaseOrderAction(_: Prev, form: FormData): Promis
   });
   if (error) return fail(friendlyDbError(error));
   refresh(d.project_id);
-  return ok({ id: data as string }, d.mode === "none" ? "Pedido criado." : "Pedido criado e conta a pagar registrada no financeiro.");
+  // a cotação deixa de estar aberta: leva a pessoa direto ao pedido criado
+  redirect(`/obras/${d.project_id}/compras/pedidos/${data as string}?novo=${d.mode}`);
 }
 
 const receiveSchema = z.object({

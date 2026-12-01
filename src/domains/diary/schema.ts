@@ -14,7 +14,7 @@ export const diarySchema = z
     occurrences: text(3000),
     unforeseen: text(3000),
     notes: text(3000),
-    workers_present: z.coerce.number().int().min(0).max(999).optional().or(z.literal("")),
+    workers_present: z.preprocess((v) => (v === "" || v === null ? undefined : v), z.coerce.number().int().min(0).max(999).optional()),
     status: z.enum(["draft", "published"]).default("published"),
   })
   .refine((d) => [d.activities, d.services, d.occurrences, d.unforeseen, d.notes, d.materials_received, d.materials_used].some((v) => v && v.length > 0), {
