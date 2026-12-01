@@ -7,3 +7,13 @@ export async function signedUrl(supabase: ServerSupabase, path: string | null | 
   const { data } = await supabase.storage.from("workspace-files").createSignedUrl(path, 300);
   return data?.signedUrl ?? null;
 }
+
+/** URLs temporárias (5 min) em lote. Retorna um mapa caminho → URL. */
+export async function signedUrls(supabase: ServerSupabase, paths: (string | null | undefined)[]): Promise<Map<string, string>> {
+  const list = [...new Set(paths.filter((p): p is string => !!p))];
+  const out = new Map<string, string>();
+  if (!list.length) return out;
+  const { data } = await supabase.storage.from("workspace-files").createSignedUrls(list, 300);
+  for (const d of data ?? []) if (d.path && d.signedUrl) out.set(d.path, d.signedUrl);
+  return out;
+}

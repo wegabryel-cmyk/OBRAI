@@ -42,6 +42,10 @@ export function friendlyDbError(err: { message?: string; code?: string } | null 
     no_attendance: "Selecione pelo menos uma diária.",
     invalid_amount: "Valor inválido.",
     invalid_quantity: "Quantidade inválida.",
+    dependency_cycle: "Essa dependência criaria um ciclo entre tarefas.",
+    diary_already_published: "Este registro já foi publicado.",
+    file_not_found: "O arquivo não foi encontrado. Envie novamente.",
+    document_deleted: "Este documento já foi excluído.",
     "row-level security": "Você não tem permissão para esta ação.",
     "duplicate key": "Este registro já existe (possível duplicidade).",
   };

@@ -4,16 +4,30 @@ import { useRouter } from "next/navigation";
 import { Loader2, Paperclip } from "lucide-react";
 import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
-import { ALLOWED_MIME, buildPath, MAX_FILE_BYTES, type FileKind } from "@/domains/files/paths";
+import { buildPath, DOCUMENT_MIME, MAX_FILE_BYTES, type FileKind } from "@/domains/files/paths";
 import type { ActionResult } from "@/lib/action-result";
 import { Button, type ButtonProps } from "@/components/ui/button";
 
 /**
- * Envia o arquivo direto para o bucket privado (o RLS do Storage exige permissão de escrita no workspace)
- * e depois chama a Server Action que vincula o caminho ao registro.
+ * Envia o arquivo direto para o bucket privado. O Storage aplica RLS (permissão de escrita
+ * no workspace e limite de armazenamento do plano). Retorna o caminho salvo.
  */
-export function FileUpload({ workspaceId, projectId, kind, label, accept = "image/*,application/pdf", onUploaded, variant = "outline" }: {
-  workspaceId: string; projectId: string | null; kind: FileKind; label: string; accept?: string;
+export async function uploadToStorage(workspaceId: string, projectId: string | null, kind: FileKind, file: File, allowed: readonly string[] = DOCUMENT_MIME) {
+  if (!allowed.includes(file.type)) throw new Error("Formato não aceito. Use foto (JPG, PNG, WEBP, HEIC) ou PDF.");
+  if (file.size > MAX_FILE_BYTES) throw new Error("Arquivo muito grande (máximo 20 MB).");
+  const path = buildPath(workspaceId, projectId, kind, file.type, crypto.randomUUID());
+  const { error } = await createClient().storage.from("workspace-files").upload(path, file, { contentType: file.type, upsert: false });
+  if (error) {
+    if (/row-level security|unauthorized|403/i.test(error.message)) {
+      throw new Error("Não foi possível enviar: o espaço do seu plano acabou ou seu perfil não permite enviar arquivos.");
+    }
+    throw new Error("Não foi possível enviar o arquivo. Verifique sua conexão.");
+  }
+  return path;
+}
+
+export function FileUpload({ workspaceId, projectId, kind, label, accept = "image/*,application/pdf", allowed, onUploaded, variant = "outline" }: {
+  workspaceId: string; projectId: string | null; kind: FileKind; label: string; accept?: string; allowed?: readonly string[];
   onUploaded: (path: string) => Promise<ActionResult>; variant?: ButtonProps["variant"];
 }) {
   const input = useRef<HTMLInputElement>(null);
@@ -21,13 +35,9 @@ export function FileUpload({ workspaceId, projectId, kind, label, accept = "imag
   const router = useRouter();
 
   async function handle(file: File) {
-    if (!(ALLOWED_MIME as readonly string[]).includes(file.type)) return toast.error("Formato não aceito. Use foto (JPG, PNG, WEBP, HEIC) ou PDF.");
-    if (file.size > MAX_FILE_BYTES) return toast.error("Arquivo muito grande (máximo 20 MB).");
     setBusy(true);
     try {
-      const path = buildPath(workspaceId, projectId, kind, file.name, crypto.randomUUID());
-      const { error } = await createClient().storage.from("workspace-files").upload(path, file, { contentType: file.type, upsert: false });
-      if (error) throw new Error("Não foi possível enviar o arquivo.");
+      const path = await uploadToStorage(workspaceId, projectId, kind, file, allowed);
       const r = await onUploaded(path);
       if (!r.ok) throw new Error(r.error);
       toast.success(r.message ?? "Arquivo enviado.");

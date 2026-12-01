@@ -7,7 +7,8 @@ const id = "33333333-3333-4333-8333-333333333333";
 
 describe("caminhos de arquivos", () => {
   it("monta e valida caminho do próprio workspace", () => {
-    const p = buildPath(ws, null, "receipts", "Nota.JPEG", id);
+    const p = buildPath(ws, null, "receipts", "image/jpeg", id);
+    expect(() => buildPath(ws, null, "receipts", "application/x-msdownload", id)).toThrow();
     expect(p).toBe(`${ws}/_/receipts/${id}.jpg`);
     expect(isValidPath(p, ws, "receipts")).toBe(true);
   });

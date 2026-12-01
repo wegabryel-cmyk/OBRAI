@@ -11,11 +11,11 @@ const AVAILABLE = [
   { href: "/financeiro/novo?tipo=contribution", label: "Novo aporte", desc: "Dinheiro que entrou para a obra", icon: PiggyBank },
   { href: "/escolher-obra?destino=compras", label: "Nova compra", desc: "Lista de compras, cotação e pedido", icon: ShoppingCart },
   { href: "/escolher-obra?destino=equipe", label: "Presença da equipe", desc: "Marcar dias trabalhados e pagar diárias", icon: Users },
+  { href: "/escolher-obra?destino=diario", label: "Registro de obra e fotos", desc: "O que aconteceu hoje, com fotos e vídeos", icon: Camera },
+  { href: "/escolher-obra?destino=cronograma", label: "Nova tarefa", desc: "Cronograma, prazos e responsáveis", icon: ClipboardList },
 ];
 
 const UPCOMING = [
-  { label: "Nova fotografia", icon: Camera },
-  { label: "Novo registro de obra", icon: ClipboardList },
   { label: "Conversar com assistente", icon: MessageCircle },
 ];
 

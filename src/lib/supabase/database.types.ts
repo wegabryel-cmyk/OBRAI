@@ -69,6 +69,88 @@ isOneToOne: false
       referencedColumns: ["project_id","workspace_id"]
     }
                   ]
+                },"diary_entries": {
+                  Row: {
+                    "activities": string | null,"created_at": string,"created_by": string,"entry_date": string,"id": string,"materials_received": string | null,"materials_used": string | null,"notes": string | null,"occurrences": string | null,"project_id": string,"published_at": string | null,"services": string | null,"source": Database["public"]['Enums']["entry_source"],"status": Database["public"]['Enums']["diary_status"],"unforeseen": string | null,"updated_at": string,"weather": string | null,"workers_present": number | null,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activities"?: string | null,"created_at"?: string,"created_by": string,"entry_date": string,"id"?: string,"materials_received"?: string | null,"materials_used"?: string | null,"notes"?: string | null,"occurrences"?: string | null,"project_id": string,"published_at"?: string | null,"services"?: string | null,"source"?: Database["public"]['Enums']["entry_source"],"status"?: Database["public"]['Enums']["diary_status"],"unforeseen"?: string | null,"updated_at"?: string,"weather"?: string | null,"workers_present"?: number | null,"workspace_id": string
+                  }
+                  Update: {
+                    "activities"?: string | null,"created_at"?: string,"created_by"?: string,"entry_date"?: string,"id"?: string,"materials_received"?: string | null,"materials_used"?: string | null,"notes"?: string | null,"occurrences"?: string | null,"project_id"?: string,"published_at"?: string | null,"services"?: string | null,"source"?: Database["public"]['Enums']["entry_source"],"status"?: Database["public"]['Enums']["diary_status"],"unforeseen"?: string | null,"updated_at"?: string,"weather"?: string | null,"workers_present"?: number | null,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "diary_entries_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "projects"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "diary_entries_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "v_project_finance"
+      referencedColumns: ["project_id","workspace_id"]
+    }
+                  ]
+                },"documents": {
+                  Row: {
+                    "category": Database["public"]['Enums']["document_category"],"created_at": string,"deleted_at": string | null,"deleted_by": string | null,"diary_entry_id": string | null,"id": string,"mime_type": string,"name": string,"notes": string | null,"path": string,"project_id": string | null,"size_bytes": number,"supplier_id": string | null,"task_id": string | null,"uploaded_by": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category"?: Database["public"]['Enums']["document_category"],"created_at"?: string,"deleted_at"?: string | null,"deleted_by"?: string | null,"diary_entry_id"?: string | null,"id"?: string,"mime_type": string,"name": string,"notes"?: string | null,"path": string,"project_id"?: string | null,"size_bytes": number,"supplier_id"?: string | null,"task_id"?: string | null,"uploaded_by": string,"workspace_id": string
+                  }
+                  Update: {
+                    "category"?: Database["public"]['Enums']["document_category"],"created_at"?: string,"deleted_at"?: string | null,"deleted_by"?: string | null,"diary_entry_id"?: string | null,"id"?: string,"mime_type"?: string,"name"?: string,"notes"?: string | null,"path"?: string,"project_id"?: string | null,"size_bytes"?: number,"supplier_id"?: string | null,"task_id"?: string | null,"uploaded_by"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "documents_diary_entry_id_project_id_fkey"
+      columns: ["diary_entry_id","project_id"]
+isOneToOne: false
+      referencedRelation: "diary_entries"
+      referencedColumns: ["id","project_id"]
+    },{
+      foreignKeyName: "documents_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "projects"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "documents_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "v_project_finance"
+      referencedColumns: ["project_id","workspace_id"]
+    },{
+      foreignKeyName: "documents_supplier_id_workspace_id_fkey"
+      columns: ["supplier_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "suppliers"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "documents_task_id_project_id_fkey"
+      columns: ["task_id","project_id"]
+isOneToOne: false
+      referencedRelation: "project_tasks"
+      referencedColumns: ["id","project_id"]
+    },{
+      foreignKeyName: "documents_task_id_project_id_fkey"
+      columns: ["task_id","project_id"]
+isOneToOne: false
+      referencedRelation: "v_project_tasks"
+      referencedColumns: ["id","project_id"]
+    },{
+      foreignKeyName: "documents_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"entry_payments": {
                   Row: {
                     "account_id": string | null,"amount_cents": number,"created_at": string,"created_by": string,"entry_id": string,"id": string,"method": Database["public"]['Enums']["payment_method"] | null,"notes": string | null,"paid_on": string,"receipt_path": string | null,"reversal_reason": string | null,"reversed_at": string | null,"workspace_id": string
@@ -447,6 +529,50 @@ isOneToOne: false
       referencedColumns: ["project_id","workspace_id"]
     }
                   ]
+                },"project_tasks": {
+                  Row: {
+                    "assignee_name": string | null,"baseline_due": string | null,"baseline_start": string | null,"completed_at": string | null,"created_at": string,"created_by": string,"due_date": string | null,"id": string,"is_milestone": boolean,"name": string,"notes": string | null,"position": number,"priority": Database["public"]['Enums']["priority_level"],"progress": number,"project_id": string,"stage_id": string | null,"start_date": string | null,"status": Database["public"]['Enums']["task_status"],"updated_at": string,"worker_id": string | null,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "assignee_name"?: string | null,"baseline_due"?: string | null,"baseline_start"?: string | null,"completed_at"?: string | null,"created_at"?: string,"created_by": string,"due_date"?: string | null,"id"?: string,"is_milestone"?: boolean,"name": string,"notes"?: string | null,"position"?: number,"priority"?: Database["public"]['Enums']["priority_level"],"progress"?: number,"project_id": string,"stage_id"?: string | null,"start_date"?: string | null,"status"?: Database["public"]['Enums']["task_status"],"updated_at"?: string,"worker_id"?: string | null,"workspace_id": string
+                  }
+                  Update: {
+                    "assignee_name"?: string | null,"baseline_due"?: string | null,"baseline_start"?: string | null,"completed_at"?: string | null,"created_at"?: string,"created_by"?: string,"due_date"?: string | null,"id"?: string,"is_milestone"?: boolean,"name"?: string,"notes"?: string | null,"position"?: number,"priority"?: Database["public"]['Enums']["priority_level"],"progress"?: number,"project_id"?: string,"stage_id"?: string | null,"start_date"?: string | null,"status"?: Database["public"]['Enums']["task_status"],"updated_at"?: string,"worker_id"?: string | null,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "project_tasks_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "projects"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "project_tasks_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "v_project_finance"
+      referencedColumns: ["project_id","workspace_id"]
+    },{
+      foreignKeyName: "project_tasks_stage_id_project_id_fkey"
+      columns: ["stage_id","project_id"]
+isOneToOne: false
+      referencedRelation: "project_stages"
+      referencedColumns: ["id","project_id"]
+    },{
+      foreignKeyName: "project_tasks_stage_id_project_id_fkey"
+      columns: ["stage_id","project_id"]
+isOneToOne: false
+      referencedRelation: "v_stage_finance"
+      referencedColumns: ["stage_id","project_id"]
+    },{
+      foreignKeyName: "project_tasks_worker_id_workspace_id_fkey"
+      columns: ["worker_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "workers"
+      referencedColumns: ["id","workspace_id"]
+    }
+                  ]
                 },"projects": {
                   Row: {
                     "address_line": string | null,"archived_at": string | null,"area_m2": number | null,"budget_alert_thresholds": (number)[],"budget_cents": number,"city": string | null,"contingency_cents": number,"cover_path": string | null,"created_at": string,"created_by": string | null,"description": string | null,"expected_end_date": string | null,"id": string,"name": string,"notes": string | null,"physical_progress_override": number | null,"situation": Database["public"]['Enums']["project_situation"] | null,"start_date": string | null,"state": string | null,"status": Database["public"]['Enums']["project_status"],"type": Database["public"]['Enums']["project_type"],"updated_at": string,"workspace_id": string
@@ -695,6 +821,56 @@ isOneToOne: true
 isOneToOne: false
       referencedRelation: "workspaces"
       referencedColumns: ["id"]
+    }
+                  ]
+                },"task_dependencies": {
+                  Row: {
+                    "depends_on_id": string,"project_id": string,"task_id": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "depends_on_id": string,"project_id": string,"task_id": string,"workspace_id": string
+                  }
+                  Update: {
+                    "depends_on_id"?: string,"project_id"?: string,"task_id"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "task_dependencies_depends_on_id_project_id_fkey"
+      columns: ["depends_on_id","project_id"]
+isOneToOne: false
+      referencedRelation: "project_tasks"
+      referencedColumns: ["id","project_id"]
+    },{
+      foreignKeyName: "task_dependencies_depends_on_id_project_id_fkey"
+      columns: ["depends_on_id","project_id"]
+isOneToOne: false
+      referencedRelation: "v_project_tasks"
+      referencedColumns: ["id","project_id"]
+    },{
+      foreignKeyName: "task_dependencies_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "projects"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "task_dependencies_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "v_project_finance"
+      referencedColumns: ["project_id","workspace_id"]
+    },{
+      foreignKeyName: "task_dependencies_task_id_project_id_fkey"
+      columns: ["task_id","project_id"]
+isOneToOne: false
+      referencedRelation: "project_tasks"
+      referencedColumns: ["id","project_id"]
+    },{
+      foreignKeyName: "task_dependencies_task_id_project_id_fkey"
+      columns: ["task_id","project_id"]
+isOneToOne: false
+      referencedRelation: "v_project_tasks"
+      referencedColumns: ["id","project_id"]
     }
                   ]
                 },"user_consents": {
@@ -978,6 +1154,50 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"v_project_tasks": {
+                  Row: {
+                    "assignee_name": string | null,"baseline_due": string | null,"baseline_start": string | null,"completed_at": string | null,"created_at": string | null,"created_by": string | null,"due_date": string | null,"id": string | null,"is_milestone": boolean | null,"is_overdue": boolean | null,"name": string | null,"notes": string | null,"pending_dependencies": number | null,"position": number | null,"priority": Database["public"]['Enums']["priority_level"] | null,"progress": number | null,"project_id": string | null,"slip_days": number | null,"stage_id": string | null,"start_date": string | null,"status": Database["public"]['Enums']["task_status"] | null,"updated_at": string | null,"worker_id": string | null,"workspace_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                           "assignee_name"?: string | null,"baseline_due"?: string | null,"baseline_start"?: string | null,"completed_at"?: string | null,"created_at"?: string | null,"created_by"?: string | null,"due_date"?: string | null,"id"?: string | null,"is_milestone"?: boolean | null,"is_overdue"?: never,"name"?: string | null,"notes"?: string | null,"pending_dependencies"?: never,"position"?: number | null,"priority"?: Database["public"]['Enums']["priority_level"] | null,"progress"?: number | null,"project_id"?: string | null,"slip_days"?: never,"stage_id"?: string | null,"start_date"?: string | null,"status"?: Database["public"]['Enums']["task_status"] | null,"updated_at"?: string | null,"worker_id"?: string | null,"workspace_id"?: string | null
+                         }
+                        Update: {
+                           "assignee_name"?: string | null,"baseline_due"?: string | null,"baseline_start"?: string | null,"completed_at"?: string | null,"created_at"?: string | null,"created_by"?: string | null,"due_date"?: string | null,"id"?: string | null,"is_milestone"?: boolean | null,"is_overdue"?: never,"name"?: string | null,"notes"?: string | null,"pending_dependencies"?: never,"position"?: number | null,"priority"?: Database["public"]['Enums']["priority_level"] | null,"progress"?: number | null,"project_id"?: string | null,"slip_days"?: never,"stage_id"?: string | null,"start_date"?: string | null,"status"?: Database["public"]['Enums']["task_status"] | null,"updated_at"?: string | null,"worker_id"?: string | null,"workspace_id"?: string | null
+                         }
+                        Relationships: [
+                    {
+      foreignKeyName: "project_tasks_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "projects"
+      referencedColumns: ["id","workspace_id"]
+    },{
+      foreignKeyName: "project_tasks_project_id_workspace_id_fkey"
+      columns: ["project_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "v_project_finance"
+      referencedColumns: ["project_id","workspace_id"]
+    },{
+      foreignKeyName: "project_tasks_stage_id_project_id_fkey"
+      columns: ["stage_id","project_id"]
+isOneToOne: false
+      referencedRelation: "project_stages"
+      referencedColumns: ["id","project_id"]
+    },{
+      foreignKeyName: "project_tasks_stage_id_project_id_fkey"
+      columns: ["stage_id","project_id"]
+isOneToOne: false
+      referencedRelation: "v_stage_finance"
+      referencedColumns: ["stage_id","project_id"]
+    },{
+      foreignKeyName: "project_tasks_worker_id_workspace_id_fkey"
+      columns: ["worker_id","workspace_id"]
+isOneToOne: false
+      referencedRelation: "workers"
+      referencedColumns: ["id","workspace_id"]
+    }
+                  ]
                 },"v_quotation_totals": {
                   Row: {
                     "delivery_days": number | null,"discount_cents": number | null,"freight_cents": number | null,"item_count": number | null,"items_cents": number | null,"payment_terms": string | null,"project_id": string | null,"quotation_id": string | null,"status": Database["public"]['Enums']["quotation_status"] | null,"supplier_id": string | null,"total_cents": number | null,"valid_until": string | null,"workspace_id": string | null
@@ -1056,6 +1276,9 @@ isOneToOne: false
 "record_entry":
 { Args: { "p": Json }; Returns: (string)[]
                            },
+"reset_schedule_baseline":
+{ Args: { "p_project": string,"p_reason": string }; Returns: number
+                           },
 "revise_budget":
 { Args: { "p_budget_cents": number,"p_contingency_cents": number,"p_project": string,"p_reason": string,"p_stages": Json }; Returns: number
                            },
@@ -1064,10 +1287,15 @@ isOneToOne: false
                            },
 "transfer_stage_budget":
 { Args: { "p_amount_cents": number,"p_from_stage": string,"p_project": string,"p_reason": string,"p_to_stage": string }; Returns: number
+                           },
+"workspace_storage_usage":
+{ Args: { "p_workspace": string }; Returns: {
+              "limit_bytes": number,"used_bytes": number
+            }[]
                            }
           }
           Enums: {
-            "account_kind": "checking"|"savings"|"cash"|"credit_card"|"other","attendance_status": "present"|"half_day"|"absent","entry_kind": "expense"|"income"|"contribution"|"refund"|"transfer","entry_source": "app"|"whatsapp"|"web_assistant"|"import"|"automation","inventory_kind": "receipt"|"consumption"|"adjustment"|"return","member_role": "owner"|"admin"|"partner"|"collaborator"|"foreman"|"engineer"|"viewer","member_status": "active"|"revoked","payment_method": "pix"|"cash"|"debit_card"|"credit_card"|"bank_slip"|"bank_transfer"|"check"|"other","po_status": "open"|"partially_received"|"received"|"cancelled","priority_level": "low"|"normal"|"high"|"urgent","project_situation": "planning"|"not_started"|"in_progress"|"finishing","project_status": "planning"|"in_progress"|"paused"|"finishing"|"completed"|"archived"|"cancelled","project_type": "residential_construction"|"residential_renovation"|"commercial_construction"|"commercial_renovation"|"build_to_sell"|"build_to_rent"|"other","quotation_status": "open"|"selected"|"rejected","shopping_status": "pending"|"quoting"|"approved"|"purchased"|"partially_received"|"received"|"cancelled","subscription_status": "trialing"|"active"|"past_due"|"unpaid"|"cancelled"|"expired","workspace_kind": "person"|"family"|"partnership"|"investor"|"small_business"
+            "account_kind": "checking"|"savings"|"cash"|"credit_card"|"other","attendance_status": "present"|"half_day"|"absent","diary_status": "draft"|"published","document_category": "architectural"|"structural"|"electrical"|"plumbing"|"contract"|"permit"|"art_rrt"|"invoice"|"receipt"|"quote"|"proof"|"photo"|"warranty"|"manual"|"video"|"audio"|"other","entry_kind": "expense"|"income"|"contribution"|"refund"|"transfer","entry_source": "app"|"whatsapp"|"web_assistant"|"import"|"automation","inventory_kind": "receipt"|"consumption"|"adjustment"|"return","member_role": "owner"|"admin"|"partner"|"collaborator"|"foreman"|"engineer"|"viewer","member_status": "active"|"revoked","payment_method": "pix"|"cash"|"debit_card"|"credit_card"|"bank_slip"|"bank_transfer"|"check"|"other","po_status": "open"|"partially_received"|"received"|"cancelled","priority_level": "low"|"normal"|"high"|"urgent","project_situation": "planning"|"not_started"|"in_progress"|"finishing","project_status": "planning"|"in_progress"|"paused"|"finishing"|"completed"|"archived"|"cancelled","project_type": "residential_construction"|"residential_renovation"|"commercial_construction"|"commercial_renovation"|"build_to_sell"|"build_to_rent"|"other","quotation_status": "open"|"selected"|"rejected","shopping_status": "pending"|"quoting"|"approved"|"purchased"|"partially_received"|"received"|"cancelled","subscription_status": "trialing"|"active"|"past_due"|"unpaid"|"cancelled"|"expired","task_status": "not_started"|"in_progress"|"blocked"|"done"|"cancelled","workspace_kind": "person"|"family"|"partnership"|"investor"|"small_business"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1187,7 +1415,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "account_kind": ["checking", "savings", "cash", "credit_card", "other"],"attendance_status": ["present", "half_day", "absent"],"entry_kind": ["expense", "income", "contribution", "refund", "transfer"],"entry_source": ["app", "whatsapp", "web_assistant", "import", "automation"],"inventory_kind": ["receipt", "consumption", "adjustment", "return"],"member_role": ["owner", "admin", "partner", "collaborator", "foreman", "engineer", "viewer"],"member_status": ["active", "revoked"],"payment_method": ["pix", "cash", "debit_card", "credit_card", "bank_slip", "bank_transfer", "check", "other"],"po_status": ["open", "partially_received", "received", "cancelled"],"priority_level": ["low", "normal", "high", "urgent"],"project_situation": ["planning", "not_started", "in_progress", "finishing"],"project_status": ["planning", "in_progress", "paused", "finishing", "completed", "archived", "cancelled"],"project_type": ["residential_construction", "residential_renovation", "commercial_construction", "commercial_renovation", "build_to_sell", "build_to_rent", "other"],"quotation_status": ["open", "selected", "rejected"],"shopping_status": ["pending", "quoting", "approved", "purchased", "partially_received", "received", "cancelled"],"subscription_status": ["trialing", "active", "past_due", "unpaid", "cancelled", "expired"],"workspace_kind": ["person", "family", "partnership", "investor", "small_business"]
+            "account_kind": ["checking", "savings", "cash", "credit_card", "other"],"attendance_status": ["present", "half_day", "absent"],"diary_status": ["draft", "published"],"document_category": ["architectural", "structural", "electrical", "plumbing", "contract", "permit", "art_rrt", "invoice", "receipt", "quote", "proof", "photo", "warranty", "manual", "video", "audio", "other"],"entry_kind": ["expense", "income", "contribution", "refund", "transfer"],"entry_source": ["app", "whatsapp", "web_assistant", "import", "automation"],"inventory_kind": ["receipt", "consumption", "adjustment", "return"],"member_role": ["owner", "admin", "partner", "collaborator", "foreman", "engineer", "viewer"],"member_status": ["active", "revoked"],"payment_method": ["pix", "cash", "debit_card", "credit_card", "bank_slip", "bank_transfer", "check", "other"],"po_status": ["open", "partially_received", "received", "cancelled"],"priority_level": ["low", "normal", "high", "urgent"],"project_situation": ["planning", "not_started", "in_progress", "finishing"],"project_status": ["planning", "in_progress", "paused", "finishing", "completed", "archived", "cancelled"],"project_type": ["residential_construction", "residential_renovation", "commercial_construction", "commercial_renovation", "build_to_sell", "build_to_rent", "other"],"quotation_status": ["open", "selected", "rejected"],"shopping_status": ["pending", "quoting", "approved", "purchased", "partially_received", "received", "cancelled"],"subscription_status": ["trialing", "active", "past_due", "unpaid", "cancelled", "expired"],"task_status": ["not_started", "in_progress", "blocked", "done", "cancelled"],"workspace_kind": ["person", "family", "partnership", "investor", "small_business"]
           }
         }
 } as const
