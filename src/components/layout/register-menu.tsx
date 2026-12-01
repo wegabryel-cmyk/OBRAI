@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { Banknote, Camera, ClipboardList, MessageCircle, Plus, Receipt, ShoppingCart, PiggyBank } from "lucide-react";
+import { Banknote, Camera, ClipboardList, MessageCircle, Plus, Receipt, ShoppingCart, PiggyBank, Users } from "lucide-react";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
@@ -9,10 +9,11 @@ const AVAILABLE = [
   { href: "/financeiro/novo?tipo=expense", label: "Nova despesa", desc: "Material, mão de obra, frete…", icon: Receipt },
   { href: "/financeiro?status=open", label: "Novo pagamento", desc: "Pagar uma conta em aberto", icon: Banknote },
   { href: "/financeiro/novo?tipo=contribution", label: "Novo aporte", desc: "Dinheiro que entrou para a obra", icon: PiggyBank },
+  { href: "/escolher-obra?destino=compras", label: "Nova compra", desc: "Lista de compras, cotação e pedido", icon: ShoppingCart },
+  { href: "/escolher-obra?destino=equipe", label: "Presença da equipe", desc: "Marcar dias trabalhados e pagar diárias", icon: Users },
 ];
 
 const UPCOMING = [
-  { label: "Nova compra", icon: ShoppingCart },
   { label: "Nova fotografia", icon: Camera },
   { label: "Novo registro de obra", icon: ClipboardList },
   { label: "Conversar com assistente", icon: MessageCircle },
